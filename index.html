@@ -15,6 +15,7 @@ html,body{margin:0;height:100%;background:#1c1712;overflow:hidden;touch-action:n
 body{font-family:"DotGothic16","Hiragino Sans","PingFang SC","Noto Sans CJK SC",sans-serif;color:#fff8e6}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #box{position:relative}
+#wrap.topx{padding-top:calc(env(safe-area-inset-top) + 46px)}
 canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:14px 12px 18px;background:rgba(28,23,18,.94);touch-action:pan-y}
 .ov.on{display:flex}
@@ -141,7 +142,7 @@ h2{font-size:22px;margin:4px 0 8px;color:#ffd84a;font-weight:400;text-align:cent
 </div></div>
 <script>
 {
-const DATA={"pal": {"h": "#b4e07a", "G": "#4f8a2a", "L": "#4f95d8", "k": "#14101a", "b": "#1b69b4", "B": "#124a86", "w": "#ffffff", "W": "#c9d3dd", "g": "#7cb944", "y": "#f0cf32", "Y": "#c9a41a", "e": "#0b0b0b", "o": "#ffd400", "r": "#b5562a", "R": "#7a3418", "s": "#d9874a", "a": "#9aa3ad", "A": "#5e6670", "q": "#e3e8ee", "f": "#ff8a1c", "F": "#ffd84a", "x": "#e8402c", "n": "#ffcc1a", "N": "#a87a00", "c": "#8d8a86", "C": "#6b6865", "d": "#b0ada8", "p": "#3b3f46", "j": "#8a5a34", "J": "#5a3a22", "i": "#e0b98a", "m": "#2f86d6", "M": "#9fd3ff", "t": "#f08a24", "T": "#b85d10", "u": "#3a3a3a", "v": "#7a7a7a", "z": "#ffef8a"}, "spr": {"BOLT": ["..kkkkkk..", ".krrsrrrk.", "krrkrrkrrk", "krrxrrxrrk", "krrrrrrrrk", ".kRRkkRRk.", "..kaAaak..", "..kAaaAk..", "..kaAaak..", "..kAaaAk..", "...kaak...", "....kk...."], "SPARK": ["....k....", "...kFk...", ".k.kfk.k.", "kFkfffkFk", ".kfekefk.", ".kffffffk", "kFkfffkFk", ".k.kfk.k.", "...kFk...", "....k...."], "BLOCK": [".kkkkkkkkkk.", "kddddcddddCk", "kdcdddddcdCk", "kdkkddddkkCk", "kdxkddddxkCk", "kddddddddcCk", "kdcdkkkkddCk", "kddkddddkdCk", "kdddddcdddCk", "kCCCCCCCCCCk", ".kkkkkkkkkk."], "BIGBOLT": ["....kkkkkkkk....", "..kkrrrsrrrrkk..", ".krrrrsrrrrrrrk.", "krrrkkrrrrkkrrrk", "krrrxkrrrrkxrrrk", "krrrrrrrrrrrrrrk", "krrrrkkkkkkrrrrk", ".kRRRRRRRRRRRRk.", "..kkRRRRRRRRkk..", "....kaAaaAak....", "....kAaaAaak....", "....kaAaaAak....", "....kAaaAaak....", "....kaAaaAak....", ".....kaAaak.....", "......kkkk......"], "NUT": ["..kkkk..", ".knnnnk.", "knnNNnnk", "knNkkNnk", "knNkkNnk", "knnNNnnk", ".knnnnk.", "..kkkk.."], "WRENCH": ["kk.......kk.", "kak.....kak.", "kaakkkkkaak.", ".kaaaaaaaak.", "kaakkkkkaak.", "kak.....kak.", "kk.......kk."], "GUN": ["..kkkkkkkk", ".kxxxxxxak", "kxxxxxkkkk", "kxxxxk....", ".kAAk.....", ".kAAk.....", "..kk......"], "TORCH": ["kkkkkk....", "kAaaaakkkk", "kAaaaaaaqk", "kAaaaakkkk", "kkkkkk....", "..kpk.....", "..kpk.....", "..kkk....."], "CONE": ["...kk...", "...kfk..", "..kwwk..", "..kffk..", ".kwwwwk.", ".kffffk.", "kkkkkkkk"], "HORN": [".............kkkk...", "...........kkyyYYk..", "........kkkyyyyYYk..", "......kkyyyyyyyYYkk.", ".kkkkkykyyyyykyYYkk.", "kppppyywkwywkwyYYk.k", "kpAAAyywxwywxwyYYk.k", "kpAAAyywewywewyYYk.k", "kpAAAyyyyyyyyyyYYk.k", "kpAAAyyyyyyyyyyYYk.k", "kppppYYYkkkkkyyYYk.k", ".kkAkkYYYkYkyyyYYkk.", "..kAk.kkYYYYYYyYYkk.", "..kAkk..kkkYYYYYYk..", ".kAAAAk....kkYYYYk..", "..kkkk.......kkkk..."], "PIPE": ["kvvvkkkkkkkkkk....", "kvvvqqqqqqqqAAk...", "kvvvqqqqqqqqAAk...", "kvvvkaaaaaakAAkk..", "kvvvwkwaawkwAAkMk.", "kvvvwxwaawxwAAmkk.", "kvvvwewaawewAAkkmk", "kvvvaaaaaaaaAAkkk.", "kvvvaakkkkaaAAkmk.", "kvvvaaaaaAAaAAkkMk", "kvvvkaaaaAAkkk..k.", ".kkkkaaaaAAk......", "....kaaaaAAk......", "....kaaaaAAk......", "....kaaaaAAk......", "...kvvvvvvvvk.....", "...kvvvvvvvvk.....", "....kkkkkkkk......"], "SHIME": ["................kkkkkkkkk.........", "..............kkhhhhhhhggkk.......", ".......kk....khhhkkkkkgggggkk.....", "....kkkbbk..khhhgggkgggggggggk....", ".....kbbbbkkgghgggkkkgggkkkkkgk...", "......kbbkkgggggggggggggkgkgkgk...", ".......kkkGGggggggkkkgggkkkkkggk..", "........kkkkGGGgggkgkgggkgkgkgggk.", ".......kkbbbkkGGGgkkkgggkkkkkgggk.", ".kk...kbbbbbbbkkkGGgggggggggggggk.", "kbbk.kLbbbbbbbbbbkkGGGggggggggggk.", "kbbk.kLbbbbbbbbbbbbkkkGGggggggggk.", ".kbbkkLbbbbbbbbbbbbbbbkkGGggggggk.", "..kbkkLbbbbbbbbbbbbbbbbbkkkkkkkkk.", "...kbkLbkwwwwwwkbbkwwwwwwkbbk.....", "...kbkLkwwwwwwwwkkwwwwwwwwkbk.....", "....kkLkwwwwwwwwwwwwwwwwwwkbkk....", ".....kLkwweeewwwkkwwweeewwkbkbk...", ".....kLkweweeewkookweweeewkbkkbk..", ".....kLkweeeeewwkkwweeeeewkbk.kbk.", ".....kLkweeeeewwwwwweeeeewkbkkbbk.", ".....kLkwweeewwwwwwwweeewwkbkkbbk.", ".....kLkwwwwwwkkkkkkwwwwwwkbk.kk..", ".....kLkwwwwwwkkwwkkwwwwwwkbk.....", ".....kLkwwwwwwkkkkkkwwwwwwkbk.....", ".....kLkwwwwwwwkkkkwwwwwwwkbk.....", ".....kLbkkwwwwwwwwwwwwwwkkbbk.....", ".....kLbbbkkkkkkkkkkkkkkbbbbk.....", "......kkbbbbbbbbbbbbbbbbbbkk......", "........kkbbbbbbbbbbbbbbkk........", "..........kkbbbbbbbbbbkk..........", "...........kkkbbbbbbkkk...........", "...........kyykkkkkkyyk...........", "...........kyyk....kyyk...........", "...........kyyk....kyyk...........", "...........kyyk....kyyk...........", "..........kyyyk....kyyyk..........", ".........kyyyyk....kyyyyk.........", ".........kkkkkk....kkkkkk........."], "DRILL": ["..kkkk........", ".kyyyyk.......", "kyyYYyykkkkk..", "kyYkkYyAaAaAk.", "kyYkkYyaAaAak.", "kyyYYyykkkkk..", ".kyyyyk.......", "..kkkk........"], "BOAR": ["..k......kk......k..", ".kJk....kJJk....kJk.", ".kJJkkkkkJJkkkkkJJk.", ".kJJJJjjjJJjjjJJJk..", "..kJJkjjjjjjjjkJJk..", ".kJJjwkwjjjjwkwjJJk.", ".kJjjwxwjjjjwxwjjJk.", "kJJjjwewjjjjwewjjJJk", "kJJjjjjjiiiijjjjjJJk", "kJJjjjjiiiiiijjjjJJk", "kJJJjjiiiiiiiijjJJJk", ".kJJJwiikiikiiwJJJk.", ".kJJwwjiiiiiijwwJJk.", "..kkwwJJiiiiJJwwkk..", "....kJJJJJJJJJJk....", "....kJJkkkkkkJJk...."], "BEAR": ["..kkkk........kkkk..", ".kJJJJk......kJJJJk.", "kJJJJJJkkkkkkJJJJJJk", "kJJiiJjjjjjjjjJiiJJk", "kJJiJjjjjjjjjjjJiJJk", "kJJJjjjjjjjjjjjjJJJk", ".kJjjkjjjjjjjjkjjJk.", ".kjjjwkwjjjjwkwjjjk.", "kJjjjwxwjjjjwxwjjjJk", "kJjjjwewjjjjwewjjjJk", "kJjjjjjjiiiijjjjjjJk", "kJjjjjjiikkiijjjjjJk", "kJjjjjiiikkiiijjjjJk", "kJJjjjiiiiiiiijjjJJk", ".kJJjjjiiiiiijjjJJk.", ".kJJJjjjkkkkjjjJJJk.", "..kJJJjjjjjjjjJJJk..", "...kJJJJJJJJJJJJk...", "..kJJJJJJJJJJJJJJk..", "..kJJJJkkkkkkJJJJk.."], "HEART": [".kk.kk.", "kxxkxxk", "kxwxxxk", "kxxxxxk", ".kxxxk.", "..kxk..", "...k..."], "MINIBOLT": [".kkkk.", "krxxrk", "krrrrk", ".kAAk.", ".kaak.", "..kk.."]}};
+const DATA={"pal": {"h": "#b4e07a", "G": "#4f8a2a", "L": "#4f95d8", "k": "#14101a", "b": "#1b69b4", "B": "#124a86", "w": "#ffffff", "W": "#c9d3dd", "g": "#7cb944", "y": "#f0cf32", "Y": "#c9a41a", "e": "#0b0b0b", "o": "#ffd400", "r": "#b5562a", "R": "#7a3418", "s": "#d9874a", "a": "#9aa3ad", "A": "#5e6670", "q": "#e3e8ee", "f": "#ff8a1c", "F": "#ffd84a", "x": "#e8402c", "n": "#ffcc1a", "N": "#a87a00", "c": "#8d8a86", "C": "#6b6865", "d": "#b0ada8", "p": "#3b3f46", "j": "#8a5a34", "J": "#5a3a22", "i": "#e0b98a", "m": "#2f86d6", "M": "#9fd3ff", "t": "#f08a24", "T": "#b85d10", "u": "#3a3a3a", "v": "#7a7a7a", "z": "#ffef8a"}, "spr": {"BOLT": ["..kkkkkk..", ".krrsrrrk.", "krrkrrkrrk", "krrxrrxrrk", "krrrrrrrrk", ".kRRkkRRk.", "..kaAaak..", "..kAaaAk..", "..kaAaak..", "..kAaaAk..", "...kaak...", "....kk...."], "SPARK": ["....k....", "...kFk...", ".k.kfk.k.", "kFkfffkFk", ".kfekefk.", ".kffffffk", "kFkfffkFk", ".k.kfk.k.", "...kFk...", "....k...."], "BLOCK": [".kkkkkkkkkk.", "kddddcddddCk", "kdcdddddcdCk", "kdkkddddkkCk", "kdxkddddxkCk", "kddddddddcCk", "kdcdkkkkddCk", "kddkddddkdCk", "kdddddcdddCk", "kCCCCCCCCCCk", ".kkkkkkkkkk."], "BIGBOLT": ["....kkkkkkkk....", "..kkrrrsrrrrkk..", ".krrrrsrrrrrrrk.", "krrrkkrrrrkkrrrk", "krrrxkrrrrkxrrrk", "krrrrrrrrrrrrrrk", "krrrrkkkkkkrrrrk", ".kRRRRRRRRRRRRk.", "..kkRRRRRRRRkk..", "....kaAaaAak....", "....kAaaAaak....", "....kaAaaAak....", "....kAaaAaak....", "....kaAaaAak....", ".....kaAaak.....", "......kkkk......"], "NUT": ["..kkkk..", ".knnnnk.", "knnNNnnk", "knNkkNnk", "knNkkNnk", "knnNNnnk", ".knnnnk.", "..kkkk.."], "WRENCH": ["kk.......kk.", "kak.....kak.", "kaakkkkkaak.", ".kaaaaaaaak.", "kaakkkkkaak.", "kak.....kak.", "kk.......kk."], "GUN": ["..kkkkkkkk", ".kxxxxxxak", "kxxxxxkkkk", "kxxxxk....", ".kAAk.....", ".kAAk.....", "..kk......"], "TORCH": ["kkkkkk....", "kAaaaakkkk", "kAaaaaaaqk", "kAaaaakkkk", "kkkkkk....", "..kpk.....", "..kpk.....", "..kkk....."], "CONE": ["...kk...", "...kfk..", "..kwwk..", "..kffk..", ".kwwwwk.", ".kffffk.", "kkkkkkkk"], "HORN": [".............kkkk...", "...........kkyyYYk..", "........kkkyyyyYYk..", "......kkyyyyyyyYYkk.", ".kkkkkykyyyyykyYYkk.", "kppppyywkwywkwyYYk.k", "kpAAAyywxwywxwyYYk.k", "kpAAAyywewywewyYYk.k", "kpAAAyyyyyyyyyyYYk.k", "kpAAAyyyyyyyyyyYYk.k", "kppppYYYkkkkkyyYYk.k", ".kkAkkYYYkYkyyyYYkk.", "..kAk.kkYYYYYYyYYkk.", "..kAkk..kkkYYYYYYk..", ".kAAAAk....kkYYYYk..", "..kkkk.......kkkk..."], "PIPE": ["kvvvkkkkkkkkkk....", "kvvvqqqqqqqqAAk...", "kvvvqqqqqqqqAAk...", "kvvvkaaaaaakAAkk..", "kvvvwkwaawkwAAkMk.", "kvvvwxwaawxwAAmkk.", "kvvvwewaawewAAkkmk", "kvvvaaaaaaaaAAkkk.", "kvvvaakkkkaaAAkmk.", "kvvvaaaaaAAaAAkkMk", "kvvvkaaaaAAkkk..k.", ".kkkkaaaaAAk......", "....kaaaaAAk......", "....kaaaaAAk......", "....kaaaaAAk......", "...kvvvvvvvvk.....", "...kvvvvvvvvk.....", "....kkkkkkkk......"], "SHIME": ["................kkkkkkkkk.........", "..............kkhhhhhhhggkk.......", ".......kk....khhhkkkkkgggggkk.....", "....kkkbbk..khhhgggkgggggggggk....", ".....kbbbbkkgghgggkkkgggkkkkkgk...", "......kbbkkgggggggggggggkgkgkgk...", ".......kkkGGggggggkkkgggkkkkkggk..", "........kkkkGGGgggkgkgggkgkgkgggk.", ".......kkbbbkkGGGgkkkgggkkkkkgggk.", ".kk...kbbbbbbbkkkGGgggggggggggggk.", "kbbk.kLbbbbbbbbbbkkGGGggggggggggk.", "kbbk.kLbbbbbbbbbbbbkkkGGggggggggk.", ".kbbkkLbbbbbbbbbbbbbbbkkGGggggggk.", "..kbkkLbbbbbbbbbbbbbbbbbkkkkkkkkk.", "...kbkLbkwwwwwwkbbkwwwwwwkbbk.....", "...kbkLkwwwwwwwwkkwwwwwwwwkbk.....", "....kkLkwwwwwwwwwwwwwwwwwwkbkk....", ".....kLkwweeewwwkkwwweeewwkbkbk...", ".....kLkweweeewkookweweeewkbkkbk..", ".....kLkweeeeewwkkwweeeeewkbk.kbk.", ".....kLkweeeeewwwwwweeeeewkbkkbbk.", ".....kLkwweeewwwwwwwweeewwkbkkbbk.", ".....kLkwwwwwwkkkkkkwwwwwwkbk.kk..", ".....kLkwwwwwwkkwwkkwwwwwwkbk.....", ".....kLkwwwwwwkkkkkkwwwwwwkbk.....", ".....kLkwwwwwwwkkkkwwwwwwwkbk.....", ".....kLbkkwwwwwwwwwwwwwwkkbbk.....", ".....kLbbbkkkkkkkkkkkkkkbbbbk.....", "......kkbbbbbbbbbbbbbbbbbbkk......", "........kkbbbbbbbbbbbbbbkk........", "..........kkbbbbbbbbbbkk..........", "...........kkkbbbbbbkkk...........", "...........kyykkkkkkyyk...........", "...........kyyk....kyyk...........", "...........kyyk....kyyk...........", "...........kyyk....kyyk...........", "..........kyyyk....kyyyk..........", ".........kyyyyk....kyyyyk.........", ".........kkkkkk....kkkkkk........."], "DRILL": ["..kkkk........", ".kyyyyk.......", "kyyYYyykkkkk..", "kyYkkYyAaAaAk.", "kyYkkYyaAaAak.", "kyyYYyykkkkk..", ".kyyyyk.......", "..kkkk........"], "BOAR": ["..k......kk......k..", ".kJk....kJJk....kJk.", ".kJJkkkkkJJkkkkkJJk.", ".kJJJJjjjJJjjjJJJk..", "..kJJkjjjjjjjjkJJk..", ".kJJjwkwjjjjwkwjJJk.", ".kJjjwxwjjjjwxwjjJk.", "kJJjjwewjjjjwewjjJJk", "kJJjjjjjiiiijjjjjJJk", "kJJjjjjiiiiiijjjjJJk", "kJJJjjiiiiiiiijjJJJk", ".kJJJwiikiikiiwJJJk.", ".kJJwwjiiiiiijwwJJk.", "..kkwwJJiiiiJJwwkk..", "....kJJJJJJJJJJk....", "....kJJkkkkkkJJk...."], "BEAR": ["..kkkk........kkkk..", ".kJJJJk......kJJJJk.", "kJJJJJJkkkkkkJJJJJJk", "kJJiiJjjjjjjjjJiiJJk", "kJJiJjjjjjjjjjjJiJJk", "kJJJjjjjjjjjjjjjJJJk", ".kJjjkjjjjjjjjkjjJk.", ".kjjjwkwjjjjwkwjjjk.", "kJjjjwxwjjjjwxwjjjJk", "kJjjjwewjjjjwewjjjJk", "kJjjjjjjiiiijjjjjjJk", "kJjjjjjiikkiijjjjjJk", "kJjjjjiiikkiiijjjjJk", "kJJjjjiiiiiiiijjjJJk", ".kJJjjjiiiiiijjjJJk.", ".kJJJjjjkkkkjjjJJJk.", "..kJJJjjjjjjjjJJJk..", "...kJJJJJJJJJJJJk...", "..kJJJJJJJJJJJJJJk..", "..kJJJJkkkkkkJJJJk.."], "HEART": [".kk.kk.", "kxxkxxk", "kxwxxxk", "kxxxxxk", ".kxxxk.", "..kxk..", "...k..."], "ROCK": ["........kkk.......", ".....kkkAAAkkk....", "....kAAAAAAAAAk...", "...kAqqqaaaaaAAk..", "..kAqaaaaaaaaaAk..", ".kAAkaaaaaaaakAAk.", "kAAawkwaaaawkwaAAk", "kAAawxwaaaawxwaAAk", "kAAawewaaaawewaAAk", "kACaaaaaaaaaaaACAk", ".kAaaaaaaaaaaaAAk.", ".kAAAAakkkkAAAAAk.", ".kAAcAAAAAAAAAAAk.", "..kAAAAAAAAAAAAk..", "...kkAAAAAAAAkk...", ".....kkkkkkkk....."], "EXC": ["................................................", "................................................", "........................................k.......", ".......................................kYk......", "......................................kyYYk.....", ".........kkkkkkkkkkkk................kyyYYYk....", "........kyyyyyyyyyyyyk..............kyyyYYYk....", "........kyyyyyyyyyyyyk..............kyyyyYYk....", "........kyywwkMMMMkyyk.............kyyyyyYYYk...", "........kyywwwkwwkwyyk............kyyyyykYYYk...", "........kyywwwxwwxwyyk...........kyyyyykkYYYk...", "........kyywwwewwewyyk...........kyyyyk.kYYYk...", "........kyywwMMMMMMyyk..........kyyyyyk.kYYYk...", "........kyywwMMMMMMyyk.........kyyyyyk..kYYYk...", "......kkkyyyyyyyyyyyykkkkkkkkkkyyyyyk...kYYYk...", ".....kyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyk....kYYYk..", ".....kyyyyyyyyyyyyyyyyyyyyyyyyyyyyyk.kkkkkYYYk..", ".....kyyyyyyyyyyyyyyyykkkykkyyyyyyk.kAAAAAAAAAk.", ".....kyyyywyywyywyywyywyywyywyyyyk..kAAAAAAAAAk.", ".....kyykkkkkkkkkkkkkkkkkkkkkyykk...kAAAAAAAAAk.", ".....kyyywyywyywyywyywyyfffffyyk....kAAAAAAAAAk.", ".....kyyyyyyyyyyyyyyyyyyfffffyyk....kAAAAAAAAAk.", ".....kyyyyyyyyyyyyyyyyyyyyyyyyyk....kAAAAAAAAAk.", ".....kYYYYYYYYYYYYYYYYYYYYYYYYYk.....kAAAAAAAAk.", ".....kYYYYYYYYYYYYYYYYYYYYYYYYYk......kAAAAAAk..", "..kkkkYYYYYYYYYYYYYYYYYYYYYYYYYkkk...k.kAAkkkk..", ".kuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuk.kakakakakak.", ".kuuvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuk.kakakakakak.", ".kuuvuuvvuuvvuuvvuuvvuuvvuuvvuuvuuk..k.k.k.k.k..", ".kuuvuuvvuuvvuuvvuuvvuuvvuuvvuuvuuk.............", ".kuuvuuvvuuvvuuvvuuvvuuvvuuvvuuvuuk.............", ".kuuvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuk.............", ".kuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuk.............", "..kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.............."], "MIX": ["..................................................", "..................................................", "..................................................", "............kkkkkkkkkk............................", ".........kkkqtttqqqtttkkk.........................", ".......kktqqqtttqqqtttqqqkk.......................", "......kttqqqtttqqqtttqqqtttk......................", ".....ktttqqqtttqqqtttqqqtttqk.kkkkkkkkkkkkkkkkk...", "....ktttqqqtttqqqtttqqqtttqqqkxxxxxxxxxxxxxxxxxk..", "...kqtttqqqtttqqqtttqqqtttqqqtxxxxxxxxxxxxxxxxxk..", "...ktttqqqtttqqqtttqqqtttqqqttxwwMMMMMMkxxxxkxxk..", "..kqtttqqqtttqqqtttqqqtttqqqttxwwMMMMMMwkwwkwxxk..", "..ktttqqqtttqqqtttqqqtttqqqtttxwwMMMMMMwxwwxwxxk..", ".katttqqqtttqqqtttqqqtttqqqtttxwwMMMMMMwewwewxxk..", ".kattqqqtttqqqtttqqqtttqqqtttqxwwMMMMMMxxxxxxxxk..", ".kaatqqqtttqqqtttqqqtttqqqtttqxwwMMMMMMxxxxxxxxk..", ".kaaqqqtttqqqtttqqqtttqqqtttqqxwwMMMMMMxxxxxxxxk..", ".kaaaqqtttqqqtttqqqtttqqqtttqkxxxxxxxxxxxxxxxxxk..", ".kaaaatttqqqtttqqqtttqqqtttqpppxxxxxxxxxkkkkkkxk..", ".kaaaaattqqqtttqqqtttqqqtttapppxxxxxxxxxxkxkxxxk..", ".kaaaaaaaqqtttqqqtttqqqttaaapppxxxxxxxxxxxxxxFFFk.", ".kaaaaaaaaaattqqqtttqqaaaaaapppxxxxxxxxxxxxxxFFFk.", ".kaaaaaaaaaaaaaaaaaaaaaaaaaapppxxxxxxxxxxxxxxxxk..", ".kaaaaaaaaaaaaaaaaaaaaaaaaaapppxxxxxxxxxxxxxxxxk..", ".kuuuuuuvvuuuuuuuuuvvuuuuuuuuuuuuuuuuuuvvuuuuuuuk.", ".kuuuuuvvvvuuuuuuuvvvvuuuuuuuuuuuuuuuuvvvvuuuuuuk.", "..kkkuuvvvvuukkkuuvvvvuukkkkkkkkkkkkuuvvvvuukkkk..", "....kuuuvvuuuk.kuuuvvuuuk..........kuuuvvuuuk.....", ".....kuuuuuuk...kuuuuuuk............kuuuuuuk......", "......kuuuuk.....kuuuuk..............kuuuuk.......", ".......kkkk.......kkkk................kkkk........", ".................................................."], "MINIBOLT": [".kkkk.", "krxxrk", "krrrrk", ".kAAk.", ".kaak.", "..kk.."]}};
 const PAL=DATA.pal;
 // ---------- persistence ----------
 const SKEY='shimeSurvivor1';
@@ -150,17 +151,17 @@ try{Object.assign(SAVE,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 function persist(){try{localStorage.setItem(SKEY,JSON.stringify(SAVE))}catch(e){}}
 // ---------- text ----------
 const TX={
-zh:{start:'开始游戏',sub:'试玩版 · 共5波（每波50〜90秒）',best:b=>b?`最高纪录：第${b}波`:'还没有纪录',how:'手指按住屏幕任意位置拖动来移动（电脑用 WASD / 方向键）。武器会自动攻击，你只管走位、捡螺母。',
+zh:{start:'开始游戏',sub:'试玩版 · 共20波 · 第6波起有BOSS',best:b=>b?`最高纪录：第${b}波`:'还没有纪录',how:'手指按住屏幕任意位置拖动来移动（电脑用 WASD / 方向键）。武器会自动攻击，你只管走位、捡螺母。',
  wave:n=>`第${n}波`,emerg:'紧急班次！',emergSub:'时间延长30秒 · 掉落翻倍',dust:'粉尘来了！',slotT:'强化老虎机',spinOf:(a,b)=>`第 ${a} / ${b} 次`,re:c=>`再转一次 🔩${c}`,skip:c=>`都不要 +🔩${c}`,ok:'确定选这个',pick:'点一个转轴来选择',
  curNow:'当前代价：',none:'无',shop:n=>`工具店 · 第${n}波结束`,nuts:n=>`螺母 🔩 ${n}`,reroll:c=>`刷新货架 🔩${c}`,next:n=>`开始第${n}波 ▶`,inv:(a,b)=>`我的武器（${a}/${b}）`,sell:v=>`卖 ${v}`,buy:p=>`买 🔩${p}`,full:'武器满了',
- over:'下班了…',win:'试玩版通关！',res:(w,k,n,l)=>`到达：第${w}波<br>击败：${k}<br>捡到螺母：${n}<br>等级：${l}`,again:'再来一局',toTitle:'回标题',pause:'暂停',resume:'继续',quit:'放弃这局',mute:m=>m?'声音：关':'声音：开',fs:'⛶ 全屏',fsNo:'这个浏览器不支持网页全屏（iPhone的Safari就不支持）。iPhone上请用Safari打开后“添加到主屏幕”，从图标打开会少掉地址栏。',
+ over:'下班了…',win:'20波全部通关！',res:(w,k,n,l)=>`到达：第${w}波<br>击败：${k}<br>捡到螺母：${n}<br>等级：${l}`,again:'再来一局',toTitle:'回标题',pause:'暂停',resume:'继续',quit:'放弃这局',mute:m=>m?'声音：关':'声音：开',fs:'⛶ 全屏',fsNo:'这个浏览器不支持网页全屏（iPhone的Safari就不支持）。iPhone上请用Safari打开后“添加到主屏幕”，从图标打开会少掉地址栏。',
  lv:'Lv',lvup:'升级！',dodge:'闪避',revive:'复活！',rar:['普通','稀有','史诗','传说','专属'],timed:'⏱下一波',perm:'∞本局',
  lock:['しめ二郎','しめ三郎','しめ子'],lockC:['第一次打到第10波','第一次通关20波','累计约5小时'],soon:'（正式版开放）',
  st:'属性',stN:{hp:'血量',dmg:'伤害',as:'攻速',spd:'移速',crit:'暴击',armor:'护甲',regen:'护盾',dodge:'闪避',pick:'拾取'}},
-ja:{start:'ゲームスタート',sub:'体験版 · 全5ウェーブ（各50〜90秒）',best:b=>b?`最高記録：ウェーブ${b}`:'まだ記録なし',how:'画面のどこかを押したままドラッグで移動（PCは WASD / 矢印キー）。武器は自動で攻撃。動いてナットを拾おう。',
+ja:{start:'ゲームスタート',sub:'体験版 · 全20ウェーブ · 6からBOSS',best:b=>b?`最高記録：ウェーブ${b}`:'まだ記録なし',how:'画面のどこかを押したままドラッグで移動（PCは WASD / 矢印キー）。武器は自動で攻撃。動いてナットを拾おう。',
  wave:n=>`ウェーブ ${n}`,emerg:'緊急シフト！',emergSub:'30秒延長 · ドロップ2倍',dust:'粉じん発生！',slotT:'強化スロット',spinOf:(a,b)=>`${a} / ${b} 回目`,re:c=>`もう一回 🔩${c}`,skip:c=>`どれもいらない +🔩${c}`,ok:'これに決定',pick:'リールをタップして選ぶ',
  curNow:'今の代償：',none:'なし',shop:n=>`工具屋 · ウェーブ${n}終了`,nuts:n=>`ナット 🔩 ${n}`,reroll:c=>`品替え 🔩${c}`,next:n=>`ウェーブ${n}開始 ▶`,inv:(a,b)=>`持ち武器（${a}/${b}）`,sell:v=>`売る ${v}`,buy:p=>`買う 🔩${p}`,full:'武器がいっぱい',
- over:'おつかれさま…',win:'体験版クリア！',res:(w,k,n,l)=>`到達：ウェーブ${w}<br>撃破：${k}<br>ナット：${n}<br>レベル：${l}`,again:'もう一回',toTitle:'タイトルへ',pause:'ポーズ',resume:'つづける',quit:'このランをやめる',mute:m=>m?'サウンド：オフ':'サウンド：オン',fs:'⛶ 全画面',fsNo:'このブラウザは全画面表示に対応していません（iPhoneのSafariは非対応）。Safariで開いて「ホーム画面に追加」し、アイコンから開くとアドレスバーが消えます。',
+ over:'おつかれさま…',win:'20ウェーブ完全クリア！',res:(w,k,n,l)=>`到達：ウェーブ${w}<br>撃破：${k}<br>ナット：${n}<br>レベル：${l}`,again:'もう一回',toTitle:'タイトルへ',pause:'ポーズ',resume:'つづける',quit:'このランをやめる',mute:m=>m?'サウンド：オフ':'サウンド：オン',fs:'⛶ 全画面',fsNo:'このブラウザは全画面表示に対応していません（iPhoneのSafariは非対応）。Safariで開いて「ホーム画面に追加」し、アイコンから開くとアドレスバーが消えます。',
  lv:'Lv',lvup:'レベルアップ！',dodge:'回避',revive:'復活！',rar:['ノーマル','レア','エピック','レジェンド','専用'],timed:'⏱次のウェーブ',perm:'∞このラン',
  lock:['しめ二郎','しめ三郎','しめ子'],lockC:['はじめてウェーブ10到達','はじめて20ウェーブクリア','累計 約5時間'],soon:'（製品版で解放）',
  st:'ステータス',stN:{hp:'HP',dmg:'ダメージ',as:'攻撃速度',spd:'移動速度',crit:'クリティカル',armor:'アーマー',regen:'シールド',dodge:'回避',pick:'回収範囲'}}};
@@ -193,6 +194,7 @@ function makeBg(){seed=11;bg=document.createElement('canvas');bg.width=WW;bg.hei
  for(let i=0;i<70;i++){const x=SR()*WW|0,y=SR()*WH|0;g.fillStyle='#7a5a3a';g.fillRect(x,y,3,2);g.fillStyle='#c49a62';g.fillRect(x,y,2,1)}
 }
 addEventListener('resize',()=>{resize()});
+try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(matchMedia('(pointer:coarse)').matches&&!sa)document.getElementById('wrap').classList.add('topx')}catch(e){}
 
 // ---------- audio ----------
 let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
@@ -222,7 +224,9 @@ const ENEMY={
  block:{spr:'BLOCK',hp:22,spd:13,dmg:8,r:6,nut:2},
  horn:{spr:'HORN',hp:12,spd:20,dmg:4,r:7,nut:2},
  pipe:{spr:'PIPE',hp:16,spd:15,dmg:5,r:7,nut:2},
- elite:{spr:'BIGBOLT',hp:90,spd:22,dmg:10,r:8,nut:8},
+ rock:{spr:'ROCK',hp:24,spd:13,dmg:6,r:7,nut:2},
+ exc:{spr:'EXC',hp:520,spd:15,dmg:10,r:18,nut:40,heal:1,boss:1,n:['BOSS 失控挖掘机','BOSS 暴走ショベル']},
+ mix:{spr:'MIX',hp:460,spd:19,dmg:10,r:18,nut:40,heal:1,boss:1,n:['BOSS 暴走搅拌车','BOSS 暴走ミキサー車']},
  boar:{spr:'BOAR',hp:16,spd:30,dmg:5,r:7,nut:2,heal:1},
  bear:{spr:'BEAR',hp:30,spd:17,dmg:7,r:8,nut:3,heal:1},
  mini:{spr:'MINIBOLT',hp:2.5,spd:34,dmg:2,r:3,nut:0}};
@@ -238,7 +242,7 @@ const CURSE={
  noise:{n:['噪音加倍','騒音2倍'],d:['噪音喇叭变多，音波变三连发','スピーカーが増え、音波が3連射']},
  hpup:{perm:1,n:['敌人强化','敵強化'],d:['所有敌人血量 +10%','すべての敵のHP +10%']},
  overtime:{n:['加班','残業'],d:['下一波时间多10秒','次のウェーブが10秒長い']}};
-const C_LIGHT_T=['elite','dust','leak','overtime'],C_PERM_L=['blockfast','hpup'],C_PERM_H=['split','sparkfire','hpup'],C_HEAVY_T=['night','noise','dust','elite'];
+const C_LIGHT_T=['elite','dust','leak','overtime'],C_PERM_L=['blockfast','hpup'],C_PERM_H=['split','sparkfire','hpup'],C_HEAVY_T=['night','noise','elite'];
 // buffs  r:0 common 1 rare 2 epic 3 legend 4 exclusive
 const BUFF=[
  {r:0,n:['最大血量 +5','最大HP +5'],f:()=>{G.p.maxhp+=5;G.p.hp+=5}},
@@ -284,8 +288,9 @@ const DUR=[0,50,60,70,80,90];
 // hp mult, contact dmg mult, speed mult, spawn interval, extra per group, elite chance, guaranteed elites
 const DIFF=[null,{hp:1,dm:.6,sp:.95,iv:1.1,ex:0,ec:0,el:[]},{hp:1.15,dm:.7,sp:1,iv:.95,ex:0,ec:0,el:[]},{hp:1.3,dm:.7,sp:1,iv:.9,ex:0,ec:0,el:[]},
  {hp:2.6,dm:1.6,sp:1.12,iv:.45,ex:2,ec:.025,el:[.5]},{hp:4.2,dm:2,sp:1.2,iv:.34,ex:3,ec:.045,el:[.25,.5,.75]}];
-const DF=()=>DIFF[Math.min(5,G.wave)];
-function startWave(n){G.wave=n;G.timed=G.timedNext;G.timedNext={};G.t=0;G.dur=DUR[n]+(G.timed.overtime?10:0);G.emerg=false;G.emergUsed=false;G.lvThis=0;
+function DFw(w){if(w<=5)return DIFF[w];const k=w-4;return{hp:2.6+1.6*k,dm:1.6+.22*k,sp:Math.min(1.5,1.12+.02*k),iv:Math.max(.22,.45-.025*k),ex:2+Math.floor(k/3),ec:Math.min(.12,.025+.006*k),el:k<5?[.25,.5,.75]:[.2,.4,.6,.8]}}
+const DF=()=>G.df||DFw(1);const MAXW=20;
+function startWave(n){G.wave=n;G.timed=G.timedNext;G.timedNext={};G.t=0;G.df=DFw(n);G.dur=(DUR[n]||90)+(G.timed.overtime?10:0);G.walls=[];G.bossQ=n>=11?[[3,'exc'],[6,'mix']]:n>=6?[[3,n%2?'mix':'exc']]:[];G.emerg=false;G.emergUsed=false;G.lvThis=0;
  G.en=[];G.bu=[];G.eb=[];G.zones=[];G.spawns=[];G.booms=[];G.fx=[];G.spawnT=.6;G.leakT=2;G.dustT=8;G.dust=0;G.eliteN=0;
  G.p.x=WW/2;G.p.y=WH/2;G.p.inv=1;G.p.shieldNow=G.st.shield;G.packs=[];G.pulseT=3;for(const w of G.weapons){w.cd=.2;w.sw=0}
  state='play';showOv(null);pauseBtn.style.display='block';banner(L().wave(n),G.timed&&Object.keys(G.timed).length?Object.keys(G.timed).map(k=>N2(CURSE[k].n)).join(' · '):'',false)}
@@ -310,7 +315,7 @@ function hitE(e,dm,src){if(e.dead)return;e.hp-=dm.d;e.fl=.08;sfx.hit();G.tx.push
  if(G.st.steal&&Math.random()<G.st.steal&&G.p.hp<G.p.maxhp){G.p.hp++;G.tx.push({x:G.p.x,y:G.p.y-20,t:.6,s:'+1',c:'#7cb944'})}
  if(e.hp<=0)kill(e,src)}
 function kill(e,src){e.dead=true;G.kills++;sfx.kill();
- const n=ENEMY[e.k].nut*(G.emerg?2:1);for(let i=0;i<n;i++)G.nutsA.push({x:e.x+rnd(-4,4),y:e.y+rnd(-4,4),v:1,vx:rnd(-30,30),vy:rnd(-30,30)});
+ const n=(ENEMY[e.k].nut*(e.el?5:1)+(e.el?3:0))*(G.emerg?2:1);if(e.el&&!ENEMY[e.k].heal&&Math.random()<.5)G.packs.push({x:e.x+6,y:e.y,t:0});if(ENEMY[e.k].boss){G.shake=.4;explode(e.x,e.y,40,0)}for(let i=0;i<n;i++)G.nutsA.push({x:e.x+rnd(-4,4),y:e.y+rnd(-4,4),v:1,vx:rnd(-30,30),vy:rnd(-30,30)});
  if(ENEMY[e.k].heal||(G.st.packChance&&Math.random()<G.st.packChance))G.packs.push({x:e.x,y:e.y,t:0});
  if(e.k==='mini'&&Math.random()<.4)G.nutsA.push({x:e.x,y:e.y,v:1,vx:0,vy:0});
  for(let i=0;i<6;i++)G.fx.push({x:e.x,y:e.y,vx:rnd(-50,50),vy:rnd(-50,50),t:.35,c:pick(['#14101a','#b5562a','#fff8e6'])});
@@ -319,7 +324,8 @@ function kill(e,src){e.dead=true;G.kills++;sfx.kill();
  if(src==='torch'&&G.excl.torch)G.zones.push({x:e.x,y:e.y,r:11,t:3,kind:'ffire',tick:0});
  if(G.st.boom&&Math.random()<G.st.boom)explode(e.x,e.y,24,10*(1+G.st.dmg));}
 function explode(x,y,r,d){sfx.boom();G.booms.push({x,y,r,t:.3});for(const o of G.en)if(!o.dead&&Math.hypot(o.x-x,o.y-y)<r+o.r)hitE(o,{d,crit:false},'boom')}
-function spawnE(k,x,y){const b=ENEMY[k];const hm=DF().hp*(1+.1*(G.perm.hpup||0))*(G.emerg?1.15:1);G.en.push({k,x,y,hp:b.hp*hm,max:b.hp*hm,r:b.r,fl:0,t:Math.random()*3,vx:0,vy:0,dash:0,cd:rnd(1.5,3)})}
+function baseTypes(w){const a=['bolt','boar'];if(w>=2)a.push('spark','bear');if(w>=3)a.push('block','horn','rock');if(w>=4)a.push('pipe');return a}
+function spawnE(k,x,y,el){const b=ENEMY[k];if(k==='mini')el=false;const hm=DF().hp*(1+.1*(G.perm.hpup||0))*(G.emerg?1.15:1)*(el?7:1);G.en.push({k,x,y,el:!!el,hp:b.hp*hm,max:b.hp*hm,r:b.r*(el?1.8:1),fl:0,t:Math.random()*3,vx:0,vy:0,dash:0,cd:rnd(1.5,3)})}
 function hurt(d){const p=G.p;if(p.inv>0)return;if(Math.random()<G.st.dodge){G.tx.push({x:p.x,y:p.y-22,t:.6,s:L().dodge,c:'#9fd3ff'});p.inv=.3;return}
  if(p.shieldNow>0){p.shieldNow--;p.inv=.6;G.tx.push({x:p.x,y:p.y-22,t:.6,s:N2(['护盾','シールド']),c:'#9fd3ff'});beep(900,.1,'triangle',.05);return}
  d=Math.max(1,Math.round(d-G.st.armor*.7));p.hp-=d;p.inv=G.st.iframe;sfx.hurt();G.shake=.2;G.tx.push({x:p.x,y:p.y-22,t:.7,s:'-'+d,c:'#ff6a4a'});
@@ -333,6 +339,8 @@ function update(dt){const p=G.p,st=G.st;G.t+=dt;p.inv-=dt;G.shake=Math.max(0,(G.
  if(joy){mx=joy.dx;my=joy.dy}const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
  let inWater=false;for(const z of G.zones)if(z.kind==='water'&&Math.hypot(z.x-p.x,z.y-p.y)<z.r)inWater=true;
  const sp=62*(1+st.spd)*(inWater?.55:1);p.x=Math.max(10,Math.min(WW-10,p.x+mx*sp*dt));p.y=Math.max(14,Math.min(WH-14,p.y+my*sp*dt));if(Math.abs(mx)>.1)p.face=mx>0?1:-1;p.walk+=m>.1?dt:0;
+ for(const wl of G.walls){wl.t+=dt;if(wl.t<0)continue;const hx=wl.w/2+6,hy=wl.h/2+8,ox=p.x-wl.x,oy=p.y-wl.y;if(Math.abs(ox)<hx&&Math.abs(oy)<hy){const px=hx-Math.abs(ox),py=hy-Math.abs(oy);if(px<py)p.x=wl.x+Math.sign(ox||1)*hx;else p.y=wl.y+Math.sign(oy||1)*hy}}
+ G.walls=G.walls.filter(wl=>wl.t<wl.life);
  // spawning
  const w=G.wave;G.spawnT-=dt;
  if(G.spawnT<=0&&G.t<G.dur-1.5&&G.en.length+G.spawns.length<230){G.spawnT=DF().iv*(G.emerg?.8:1)*(G.t<8?1.4:1);
@@ -340,25 +348,30 @@ function update(dt){const p=G.p,st=G.st;G.t+=dt;p.inv-=dt;G.shake=Math.max(0,(G.
    if(w>=2&&r<.3)k='spark';if((w>=3&&r>.8)||(w===2&&r>.93))k='block';if(w>=3&&r>.68&&r<.76)k='horn';if(w>=4&&r>.6&&r<.68)k='pipe';
    const r2=Math.random();if(r2<.06)k='boar';else if(w>=2&&r2<.1)k='bear';
    if(G.timed.noise&&w>=2&&Math.random()<.08)k='horn';
-   let ec=DF().ec;if(G.timed.elite)ec=ec*2+.02;if(Math.random()<ec)k='elite';
+   if(w>=3&&r2>=.1&&r2<.145)k='rock';
+   let ec=DF().ec;if(G.timed.elite)ec=ec*2+.02;const el=Math.random()<ec;
    let x,y,tries=0;do{const a=Math.random()*Math.PI*2,dd=rnd(90,240);x=Math.max(14,Math.min(WW-14,p.x+Math.cos(a)*dd));y=Math.max(14,Math.min(WH-14,p.y+Math.sin(a)*dd));tries++}while(Math.hypot(x-p.x,y-p.y)<80&&tries<20);
-   G.spawns.push({k,x,y,t:.8})}}
- const eT=DF().el;if(G.eliteN<eT.length&&G.t>G.dur*eT[G.eliteN]){G.eliteN++;const a=Math.random()*7;G.spawns.push({k:'elite',x:Math.max(20,Math.min(WW-20,p.x+Math.cos(a)*150)),y:Math.max(20,Math.min(WH-20,p.y+Math.sin(a)*150)),t:1.2})}
- for(const s of G.spawns){s.t-=dt;if(s.t<=0){spawnE(s.k,s.x,s.y);s.done=1}}G.spawns=G.spawns.filter(s=>!s.done);
+   G.spawns.push({k,x,y,t:.8,el})}}
+ const eT=DF().el;if(G.eliteN<eT.length&&G.t>G.dur*eT[G.eliteN]){G.eliteN++;const a=Math.random()*7;G.spawns.push({k:pick(baseTypes(w)),el:true,x:Math.max(20,Math.min(WW-20,p.x+Math.cos(a)*150)),y:Math.max(20,Math.min(WH-20,p.y+Math.sin(a)*150)),t:1.2})}
+ for(const s of G.spawns){s.t-=dt;if(s.t<=0){spawnE(s.k,s.x,s.y,s.el);s.done=1}}
+ for(const b of G.bossQ){if(!b.done&&G.t>=b[0]){b.done=1;const a=Math.random()*7;const k=b[1];G.spawns.push({k,x:Math.max(30,Math.min(WW-30,p.x+Math.cos(a)*170)),y:Math.max(30,Math.min(WH-30,p.y+Math.sin(a)*170)),t:1.5});banner(N2(ENEMY[k].n),'',true);sfx.alarm()}}G.spawns=G.spawns.filter(s=>!s.done);
  // curse events
  if(G.timed.leak){G.leakT-=dt;if(G.leakT<=0){G.leakT=3.5;G.zones.push({x:Math.max(20,Math.min(WW-20,p.x+rnd(-110,110))),y:Math.max(20,Math.min(WH-20,p.y+rnd(-150,150))),r:rnd(12,18),t:9,kind:'water'})}}
- if(G.timed.dust){G.dustT-=dt;if(G.dustT<=0){G.dustT=13;G.dust=5;banner(L().dust,'',true)}}G.dust=Math.max(0,G.dust-dt);
+ if(G.timed.dust){G.dustT-=dt;if(G.dustT<=0){G.dustT=20;G.dust=4;banner(L().dust,'',true)}}G.dust=Math.max(0,G.dust-dt);
  // enemies
  const bfast=1+.3*(G.perm.blockfast||0);
- for(const e of G.en){if(e.dead)continue;const b=ENEMY[e.k];e.t+=dt;e.fl-=dt;let dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;let v=b.spd*DF().sp*(G.emerg?1.1:1);
+ for(const e of G.en){if(e.dead)continue;const b=ENEMY[e.k];e.t+=dt;e.fl-=dt;let dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;let v=b.spd*DF().sp*(G.emerg?1.1:1)*(e.el?.85:1);
   if(e.k==='spark'){const a=Math.sin(e.t*7)*1.1;const c=Math.cos(a),s=Math.sin(a);[dx,dy]=[dx*c-dy*s,dx*s+dy*c]}
   if(e.k==='block'){e.cd-=dt;if(e.dash>0){e.dash-=dt;v=88*bfast;dx=e.ddx;dy=e.ddy}else if(e.cd<.45){v=0;e.shk=1}else e.shk=0;if(e.cd<=0){e.cd=rnd(3,4.2);e.dash=.5;e.ddx=dx;e.ddy=dy;e.shk=0}}
   if(e.k==='horn'){if(d<80)v=-b.spd*.6;else if(d<100)v=0;e.cd-=dt;if(e.cd<=0){e.cd=2.6;const n=G.timed.noise?3:1;for(let i=0;i<n;i++){const a=Math.atan2(dy,dx)+(i-(n-1)/2)*.35;G.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*55,vy:Math.sin(a)*55,t:3,r:4,d:b.dmg})}beep(300,.08,'sawtooth',.02)}}
   if(e.k==='pipe'){e.cd-=dt;if(e.cd<=0){e.cd=2.4;G.zones.push({x:e.x,y:e.y,r:12,t:5,kind:'water'})}}
+  if(e.k==='rock'){e.cd-=dt;if(d<130)v*=.4;if(e.cd<=0&&d<170){e.cd=rnd(5,7)/(e.el?1.6:1);const vert=Math.random()<.5,len=e.el?64:44;G.walls.push({x:p.x,y:p.y,w:vert?8:len,h:vert?len:8,t:-1.1,life:5});beep(140,.12,'square',.03)}}
+  if(e.k==='exc'){e.cd-=dt;if(e.sw>0){e.sw-=dt;v=0;if(e.sw<=0){const da=Math.abs(((Math.atan2(p.y-e.y,p.x-e.x)-e.sa)+Math.PI*3)%(Math.PI*2)-Math.PI);if(Math.hypot(p.x-e.x,p.y-e.y)<78&&da<1.25)hurt(b.dmg*DF().dm*1.8);G.shake=.25;beep(90,.2,'sawtooth',.06,40)}}else if(e.cd<=0&&d<95){e.cd=3.2;e.sw=.85;e.sa=Math.atan2(dy,dx)}}
+  if(e.k==='mix'){e.cd-=dt;if(e.tel>0){e.tel-=dt;v=0;if(e.tel<=0){e.dash=1.1;e.dropT=0}}else if(e.dash>0){e.dash-=dt;v=175;dx=e.ddx;dy=e.ddy;e.dropT-=dt;if(e.dropT<=0){e.dropT=.12;G.zones.push({x:e.x,y:e.y+8,r:10,t:6,kind:'water',cem:1})}}else if(e.cd<=0){e.cd=4.2;e.tel=.9;e.ddx=dx;e.ddy=dy}}
   e.vx=dx*v;e.vy=dy*v;e.x+=e.vx*dt;e.y+=e.vy*dt;
-  if(d<e.r+7){if(G.st.thorn&&p.inv<=0)hitE(e,{d:8*G.st.thorn*(1+G.st.dmg),crit:false},'thorn');hurt(b.dmg*DF().dm)}}
+  if(d<e.r+7){if(G.st.thorn&&p.inv<=0)hitE(e,{d:8*G.st.thorn*(1+G.st.dmg),crit:false},'thorn');hurt(b.dmg*DF().dm*(e.el?1.6:1))}}
  // separation
- const E=G.en;for(let i=0;i<E.length;i++){const a=E[i];if(a.dead)continue;for(let j=i+1;j<E.length;j++){const c=E[j];if(c.dead)continue;const dx=c.x-a.x,dy=c.y-a.y,rr=a.r+c.r;if(Math.abs(dx)>rr||Math.abs(dy)>rr)continue;const d=Math.hypot(dx,dy)||.01;if(d<rr){const push=(rr-d)/2/d;a.x-=dx*push;a.y-=dy*push;c.x+=dx*push;c.y+=dy*push}}a.x=Math.max(6,Math.min(WW-6,a.x));a.y=Math.max(8,Math.min(WH-6,a.y))}
+ const E=G.en;for(let i=0;i<E.length;i++){const a=E[i];if(a.dead)continue;for(let j=i+1;j<E.length;j++){const c=E[j];if(c.dead)continue;const dx=c.x-a.x,dy=c.y-a.y,rr=a.r+c.r;if(Math.abs(dx)>rr||Math.abs(dy)>rr)continue;const d=Math.hypot(dx,dy)||.01;if(d<rr){const push=(rr-d)/2/d,ba=ENEMY[a.k].boss?0:1,bc=ENEMY[c.k].boss?0:1,fa=ba&&bc?1:ba?2:0,fc=ba&&bc?1:bc?2:0;a.x-=dx*push*fa;a.y-=dy*push*fa;c.x+=dx*push*fc;c.y+=dy*push*fc}}a.x=Math.max(6,Math.min(WW-6,a.x));a.y=Math.max(8,Math.min(WH-6,a.y))}
  // weapons
  G.weapons.forEach((wp,i)=>{wp.cd-=dt;const pos=wpos(i);wp.pos=pos;
   if(wp.t==='wrench'){if(wp.sw>0){const prev=wp.ang;wp.sw-=dt;wp.ang=wp.a0+(1-Math.max(0,wp.sw)/.3)*Math.PI*2;const R=30*(1+st.range);
@@ -397,13 +410,13 @@ function update(dt){const p=G.p,st=G.st;G.t+=dt;p.inv-=dt;G.shake=Math.max(0,(G.
  for(const t of G.tx){t.y-=18*dt;t.t-=dt}G.tx=G.tx.filter(t=>t.t>0);
  for(const b of G.booms)b.t-=dt;G.booms=G.booms.filter(b=>b.t>0);
  // wave timer
- if(G.t>=G.dur){if(!G.emergUsed&&G.wave>=3&&Math.random()<.1){G.emergUsed=true;G.emerg=true;G.dur+=30;sfx.alarm();banner(L().emerg,L().emergSub,true)}else endWave()}}
+ if(G.t>=G.dur){if(!G.emergUsed&&G.wave>=3&&!G.en.some(e=>ENEMY[e.k].boss)&&Math.random()<.1){G.emergUsed=true;G.emerg=true;G.dur+=30;sfx.alarm();banner(L().emerg,L().emergSub,true)}else endWave()}}
 
 function endWave(){// auto collect
  for(const n of G.nutsA){G.nuts+=n.v;G.nutsGot+=n.v;gainXP(n.v)}G.nutsA=[];G.en=[];G.eb=[];G.zones=[];joy=null;
  G.p.hp=G.p.maxhp;
  SAVE.best=Math.max(SAVE.best,G.wave);persist();
- if(G.wave>=5){gameOver(true);return}
+ if(G.wave>=MAXW){gameOver(true);return}
  openSlot(Math.max(1,G.lvThis))}
 
 // ---------- draw ----------
@@ -418,18 +431,23 @@ function draw(){ctx.setTransform(K,0,0,K,0,0);ctx.imageSmoothingEnabled=false;
  ctx.save();ctx.translate(-Math.round(CX),HUD-Math.round(CY));
  ctx.drawImage(bg,0,0);
  // zones
- for(const z of G.zones){const a=Math.min(1,z.t);if(z.kind==='water'){ctx.fillStyle=`rgba(47,134,214,${.45*a})`;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.6,0,0,7);ctx.fill();ctx.fillStyle=`rgba(159,211,255,${.6*a})`;ctx.fillRect(z.x-z.r*.4|0,z.y-2|0,4,1)}
+ for(const z of G.zones){const a=Math.min(1,z.t);if(z.kind==='water'){ctx.fillStyle=z.cem?`rgba(120,120,115,${.6*a})`:`rgba(47,134,214,${.45*a})`;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.6,0,0,7);ctx.fill();ctx.fillStyle=`rgba(159,211,255,${.6*a})`;ctx.fillRect(z.x-z.r*.4|0,z.y-2|0,4,1)}
   else{const fr=z.kind==='ffire';for(let i=0;i<5;i++){const ang=i*1.3+performance.now()/300,rr=z.r*.6;ctx.fillStyle=[fr?'#ff8a1c':'#e8402c','#ffd84a',fr?'#e8402c':'#ff8a1c'][i%3];ctx.globalAlpha=.75*a;ctx.fillRect(z.x+Math.cos(ang)*rr*Math.random()-2|0,z.y+Math.sin(ang)*rr*.6*Math.random()-3|0,3,4)}ctx.globalAlpha=1;ctx.strokeStyle=fr?'rgba(255,216,74,.5)':'rgba(232,64,44,.6)';ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.6,0,0,7);ctx.stroke()}}
  // spawn markers
- for(const s of G.spawns){ctx.strokeStyle=s.k==='elite'?'#ffd84a':'#e8402c';ctx.lineWidth=1.5;const r=4+(1-s.t)*2;ctx.beginPath();ctx.moveTo(s.x-r,s.y-r);ctx.lineTo(s.x+r,s.y+r);ctx.moveTo(s.x+r,s.y-r);ctx.lineTo(s.x-r,s.y+r);ctx.stroke()}
+ for(const s of G.spawns){ctx.strokeStyle=s.el||ENEMY[s.k].boss?'#ffd84a':'#e8402c';ctx.lineWidth=1.5;const r=4+(1-s.t)*2;ctx.beginPath();ctx.moveTo(s.x-r,s.y-r);ctx.lineTo(s.x+r,s.y+r);ctx.moveTo(s.x+r,s.y-r);ctx.lineTo(s.x-r,s.y+r);ctx.stroke()}
  // nuts
  for(const n of G.nutsA){spr('NUT',n.x,n.y)}
  for(const k of G.packs)spr('HEART',k.x,k.y+Math.sin(k.t*5)*1.5);
+ for(const wl of G.walls){if(wl.t<0){if((wl.t*8|0)%2){ctx.strokeStyle='#e8402c';ctx.lineWidth=1;ctx.setLineDash([2,2]);ctx.strokeRect(wl.x-wl.w/2,wl.y-wl.h/2,wl.w,wl.h);ctx.setLineDash([])}continue}const a=Math.min(1,(wl.life-wl.t)*2);ctx.globalAlpha=a;ctx.fillStyle='#14101a';ctx.fillRect(wl.x-wl.w/2-1|0,wl.y-wl.h/2-3|0,wl.w+2,wl.h+4);for(let i=0;i<wl.w;i+=6)for(let j=0;j<wl.h;j+=6){ctx.fillStyle=(i+j)%12?'#9aa3ad':'#7d858d';ctx.fillRect(wl.x-wl.w/2+i|0,wl.y-wl.h/2-2+j|0,Math.min(5,wl.w-i),Math.min(5,wl.h-j));ctx.fillStyle='#c9d3dd';ctx.fillRect(wl.x-wl.w/2+i|0,wl.y-wl.h/2-2+j|0,Math.min(5,wl.w-i),1)}ctx.globalAlpha=1}
+ for(const e of G.en){if(e.k==='exc'&&e.sw>0){ctx.fillStyle=`rgba(232,64,44,${.2+.25*(1-e.sw/.85)})`;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,78,e.sa-1.25,e.sa+1.25);ctx.closePath();ctx.fill()}if(e.k==='mix'&&e.tel>0){ctx.strokeStyle='rgba(232,64,44,.7)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+e.ddx*190,e.y+e.ddy*190);ctx.stroke()}}
  // enemies sorted by y with player
  const list=G.en.map(e=>({y:e.y,e}));list.push({y:p.y,pl:1});list.sort((a,b)=>a.y-b.y);
- for(const o of list){if(o.pl){drawPlayer();continue}const e=o.e,s=SP[ENEMY[e.k].spr];shadow(e.x,e.y+s.height/2-1,s.width*.4);
-  let ox=e.shk?rnd(-1,1):0,bob=Math.sin(e.t*10)*.6;spr(ENEMY[e.k].spr,e.x+ox,e.y+bob,false,e.fl>0);
-  if(e.k==='elite'||e.k==='block'){if(e.hp<e.max){ctx.fillStyle='#14101a';ctx.fillRect(e.x-8|0,e.y-s.height/2-4|0,16,3);ctx.fillStyle='#e8402c';ctx.fillRect(e.x-7|0,e.y-s.height/2-3|0,14*Math.max(0,e.hp/e.max),1)}}}
+ for(const o of list){if(o.pl){drawPlayer();continue}const e=o.e,s=SP[ENEMY[e.k].spr],sc=e.el?2:1;shadow(e.x,e.y+s.height*sc/2-1,s.width*.4*sc);
+  let ox=e.shk?rnd(-1,1):0,bob=Math.sin(e.t*10)*.6;
+  if(e.el){ctx.strokeStyle=`rgba(255,216,74,${.5+.4*Math.sin(e.t*6)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(e.x,e.y+s.height-1,s.width*.9,s.width*.3,0,0,7);ctx.stroke();const im=e.fl>0?SPW[ENEMY[e.k].spr]:s;ctx.drawImage(im,Math.round(e.x+ox-s.width),Math.round(e.y+bob-s.height),s.width*2,s.height*2)}
+  else if(ENEMY[e.k].boss){const im=e.fl>0?SPW[ENEMY[e.k].spr]:s;const fl=e.vx<0;ctx.save();ctx.translate(Math.round(e.x),Math.round(e.y+bob));if(fl)ctx.scale(-1,1);ctx.drawImage(im,-s.width/2|0,-s.height/2|0);ctx.restore()}
+  else spr(ENEMY[e.k].spr,e.x+ox,e.y+bob,false,e.fl>0);
+  if(!ENEMY[e.k].boss&&(e.el||e.max>20)){const hy=e.y-s.height*sc/2-4|0;if(e.hp<e.max){ctx.fillStyle='#14101a';ctx.fillRect(e.x-8|0,hy,16,3);ctx.fillStyle='#e8402c';ctx.fillRect(e.x-7|0,hy+1,14*Math.max(0,e.hp/e.max),1)}}}
  // enemy bullets (sound waves)
  for(const b of G.eb){ctx.strokeStyle='#ffd84a';ctx.lineWidth=1.5;ctx.beginPath();const a=Math.atan2(b.vy,b.vx);ctx.arc(b.x,b.y,b.r,a-1,a+1);ctx.stroke();ctx.strokeStyle='#14101a';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(b.x,b.y,b.r+1.5,a-1,a+1);ctx.stroke()}
  // bullets
@@ -441,10 +459,10 @@ function draw(){ctx.setTransform(K,0,0,K,0,0);ctx.imageSmoothingEnabled=false;
  // texts
  for(const t of G.tx)text(t.s,t.x,t.y,t.s.length>3?8:7,t.c,'center');
  ctx.restore();
- for(const e of G.en){if(e.k!=='elite')continue;const sx=e.x-CX,sy=e.y-CY+HUD;if(sx>0&&sx<LW&&sy>HUD&&sy<LH)continue;const ax=Math.max(6,Math.min(LW-6,sx)),ay=Math.max(HUD+6,Math.min(LH-6,sy));ctx.fillStyle='#ffd84a';ctx.strokeStyle='#14101a';ctx.lineWidth=1;ctx.beginPath();ctx.arc(ax,ay,4,0,7);ctx.fill();ctx.stroke()}
+ for(const e of G.en){if(!e.el&&!ENEMY[e.k].boss)continue;const sx=e.x-CX,sy=e.y-CY+HUD;if(sx>0&&sx<LW&&sy>HUD&&sy<LH)continue;const ax=Math.max(6,Math.min(LW-6,sx)),ay=Math.max(HUD+6,Math.min(LH-6,sy));ctx.fillStyle=ENEMY[e.k].boss?'#e8402c':'#ffd84a';ctx.strokeStyle='#14101a';ctx.lineWidth=1;ctx.beginPath();ctx.arc(ax,ay,ENEMY[e.k].boss?6:4,0,7);ctx.fill();ctx.stroke()}
  // darkness
  const PX=p.x-CX,PY=p.y-CY+HUD;const dark=G.timed.night?60:0,dustR=G.dust>0?34:0;
- if(dark||dustR){const r=dustR&&(!dark||dustR<dark)?dustR:dark;const col=dustR&&r===dustR?'150,118,78':'8,6,20';const al=dustR&&r===dustR?Math.min(1,Math.min(G.dust,5-G.dust)*2)*.96:.93;
+ if(dark||dustR){const r=dustR&&(!dark||dustR<dark)?dustR:dark;const col=dustR&&r===dustR?'150,118,78':'8,6,20';const al=dustR&&r===dustR?Math.min(1,Math.min(G.dust,4-G.dust)*2)*.96:.93;
   const gr=ctx.createRadialGradient(PX,PY,r*.55,PX,PY,r);gr.addColorStop(0,`rgba(${col},0)`);gr.addColorStop(1,`rgba(${col},${al})`);ctx.fillStyle=gr;ctx.fillRect(0,HUD,LW,LH-HUD)}
  // emergency tint
  if(G.emerg){ctx.fillStyle=`rgba(232,64,44,${.06+.05*Math.sin(performance.now()/150)})`;ctx.fillRect(0,HUD,LW,LH-HUD)}
@@ -458,7 +476,8 @@ function drawPlayer(){const p=G.p;shadow(p.x,p.y+18,13);const blink=p.inv>0&&((p
  if(p.shieldNow>0){ctx.strokeStyle='rgba(159,211,255,.8)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y+2,22,0,7);ctx.stroke()}
  G.weapons.forEach((w,i)=>{if(w.t==='wrench')return;const pos=w.pos||wpos(i);if(pos.y>=p.y)drawW(w,pos)})}
 function drawW(w,pos){const a=w.aim||0;const fl=Math.cos(a)<0;sprRot(WD[w.t].spr,pos.x,pos.y,a,fl);if(w.lvl>1){ctx.fillStyle=['','#2f86d6','#8a4bd6','#e0a800'][w.lvl-1];ctx.fillRect(pos.x-1|0,pos.y+4|0,2,2)}}
-function drawHUD(){ctx.fillStyle='#14101a';ctx.fillRect(0,0,LW,HUD);ctx.fillStyle='#3b342c';ctx.fillRect(0,HUD-2,LW,2);
+function drawBossBars(){let i=0;for(const e of G.en){if(!ENEMY[e.k].boss)continue;const y=HUD+4+i*11;ctx.fillStyle='rgba(20,16,26,.8)';ctx.fillRect(20,y,LW-40,8);ctx.fillStyle='#e8402c';ctx.fillRect(21,y+1,(LW-42)*Math.max(0,e.hp/e.max),6);text(N2(ENEMY[e.k].n),LW/2,y+4,6,'#fff8e6','center');i++}}
+function drawHUD(){drawBossBars();ctx.fillStyle='#14101a';ctx.fillRect(0,0,LW,HUD);ctx.fillStyle='#3b342c';ctx.fillRect(0,HUD-2,LW,2);
  const p=G.p;// hp
  ctx.fillStyle='#5a1a10';ctx.fillRect(4,4,86,10);ctx.fillStyle='#e8402c';ctx.fillRect(4,4,86*Math.max(0,p.hp/p.maxhp),10);ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(4,4,86*Math.max(0,p.hp/p.maxhp),2);
  text(`${Math.max(0,Math.ceil(p.hp))}/${p.maxhp}`,47,9.5,8,'#fff8e6','center');
@@ -473,14 +492,14 @@ function drawHUD(){ctx.fillStyle='#14101a';ctx.fillRect(0,0,LW,HUD);ctx.fillStyl
 
 // ---------- slot machine ----------
 let SL=null;
-function rarityRoll(){const w=G.wave;const T=[[.8,.2,0,0],[.68,.27,.05,0],[.55,.3,.12,.03],[.45,.32,.17,.06],[.4,.32,.2,.08]][Math.min(4,w-1)];let r=Math.random(),i=0;while(i<3&&r>T[i]){r-=T[i];i++}return i}
+function rarityRoll(){const w=G.wave;const T=[[.8,.2,0,0],[.68,.27,.05,0],[.55,.3,.12,.03],[.45,.32,.17,.06],[.4,.32,.2,.08],[.34,.33,.22,.11]][Math.min(5,w>=8?5:w-1)];let r=Math.random(),i=0;while(i<3&&r>T[i]){r-=T[i];i++}return i}
 function cursePool(list,timed){return list.filter(k=>timed?!G.timedNext[k]:(G.perm[k]||0)<3)}
 function wpick(a){const ws=a.map(b=>b.fn?1.8:.7);let t=Math.random()*ws.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){t-=ws[i];if(t<=0)return a[i]}return a[a.length-1]}
 function rollReel(taken){let rar=rarityRoll();let buff=null;
  const exc=BUFF.filter(b=>b.r===4&&!G.excl[b.w]&&G.weapons.some(w=>w.t===b.w&&w.lvl>=2)&&!taken.includes(b));
  if(exc.length&&Math.random()<.1){buff=pick(exc);rar=4}
  if(!buff){const pool=BUFF.filter(b=>b.r===rar&&(!b.ok||b.ok())&&!taken.includes(b));buff=pool.length?wpick(pool):pick(BUFF.filter(b=>b.r===0))}
- let curses=[];const add=(list,timed)=>{const pl=cursePool(list,timed).filter(k=>!curses.includes(k));if(pl.length)curses.push(pick(pl))};
+ let curses=[];const add=(list,timed)=>{const pl=cursePool(list,timed).filter(k=>!curses.includes(k));if(pl.length){const ws=pl.map(k=>k==='dust'?.35:1);let t=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;while(i<pl.length-1&&(t-=ws[i])>0)i++;curses.push(pl[i])}};
  if(rar===0)add(C_LIGHT_T,true);else if(rar===1){Math.random()<.6?add(C_LIGHT_T,true):add(C_PERM_L,false)}
  else if(rar===2){if(Math.random()<.5)add(C_PERM_H,false);else{add(C_LIGHT_T,true);add(C_LIGHT_T,true)}}
  else{add(C_PERM_H,false);add(C_HEAVY_T,true)}
