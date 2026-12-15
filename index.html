@@ -161,7 +161,7 @@ function persist(){try{localStorage.setItem(SKEY,JSON.stringify(SAVE))}catch(e){
 const MODES={easy:{xp:1.3,hp:.7,dm:.6,iv:1.15,ec:.6,aff:.5,fall:1.5,n:['简单','かんたん']},normal:{xp:1,hp:1,dm:1,iv:1,ec:1,aff:1,fall:1,n:['普通','ふつう']},hard:{xp:.8,hp:1.4,dm:1.35,iv:.85,ec:1.5,aff:1.8,fall:.75,n:['困难','むずかしい']}};
 const MD=()=>MODES[(G&&G.mode)||SAVE.mode]||MODES.normal;
 // monster affixes (Diablo-IV-like)
-const AFX={nohl:{c:'#3fd65a',n:['禁疗','回復阻害'],d:['碰到你：3秒内回血-80%','触れると3秒間 回復-80%']},
+const AFX={nohl:{c:'#3fd65a',n:['禁疗','回復阻害'],d:['碰到你：4秒内完全无法回血','触れると4秒間 回復できない']},
  vuln:{c:'#b54bff',n:['易伤','脆弱'],d:['碰到你：3秒内你受到伤害+50%','触れると3秒間 被ダメージ+50%']},
  fast:{c:'#ffe14a',n:['迅捷','俊足'],d:['移动速度+45%','移動速度+45%']},
  tough:{c:'#f4f4f4',n:['坚韧','頑丈'],d:['血量+80%','HP+80%']},
@@ -301,9 +301,9 @@ const BUFF=[
  {k:'packHeal',fn:1,v:4,int:1,n:['大血包 +#','大きい回復パック +#'],d:['血包回复量 +#','回復パックの回復量 +#'],f:x=>G.st.packHeal+=x,ok:()=>G.st.packHeal<20},
  {k:'thorn',fn:1,v:8,int:1,n:['带刺工作服','トゲ付き作業着'],d:['被敌人碰到时，反弹#点伤害','触れてきた敵に#ダメージを返す'],f:x=>G.st.thorn+=x,ok:()=>G.st.thorn<40},
  {k:'pulse',fn:1,v:6,int:1,n:['振动夯','振動ランマー'],d:['每隔几秒对周围放冲击波，伤害+#','数秒ごとに周囲へ衝撃波（ダメージ+#）'],f:x=>G.st.pulse+=x/6,ok:()=>G.st.pulse<5},
- {k:'packChance',fn:1,v:4,p:1,n:['急救箱','救急箱'],d:['所有敌人死后#%概率掉血包','どの敵も#%で回復パックを落とす'],f:x=>G.st.packChance+=x/100,ok:()=>G.st.packChance<.2},
- {k:'steal',fn:1,v:3,p:1,n:['吸血 #%','吸血 #%'],d:['打中敌人有#%概率回1血','攻撃が当たると#%でHP1回復'],f:x=>G.st.steal+=x/100,ok:()=>G.st.steal<.12},
- {k:'iframe',fn:1,v:.9,dec:1,n:['受伤后#秒无敌','被弾後#秒無敵'],f:x=>G.st.iframe=Math.max(G.st.iframe,x),ok:()=>G.st.iframe<2},
+ {k:'packChance',fn:1,v:4,p:1,n:['急救箱','救急箱'],d:['所有敌人死后#%概率掉血包','どの敵も#%で回復パックを落とす'],f:x=>G.st.packChance+=x/100,ok:()=>G.st.packChance<.1},
+ {k:'steal',fn:1,v:3,p:1,n:['吸血 #%','吸血 #%'],d:['打中敌人有#%概率回1血(每0.4秒最多1次)','攻撃が当たると#%でHP1回復(0.4秒に1回まで)'],f:x=>G.st.steal+=x/100,ok:()=>G.st.steal<.12},
+ {k:'iframe',fn:1,v:.15,dec:2,n:['无敌时间 +#秒','無敵時間 +#秒'],d:['被子弹/技能打中后的无敌时间+#秒(上限0.9)','弾・スキル被弾後の無敵+#秒(上限0.9)'],f:x=>G.st.iframe=Math.min(.9,G.st.iframe+x),ok:()=>G.st.iframe<.9},
  {k:'boom',fn:1,v:6,p:1,minT:1,n:['敌人爆炸','敵が爆発'],d:['敌人死时#%概率爆炸，炸伤周围敌人','敵が倒れると#%で爆発'],f:x=>G.st.boom+=x/100,ok:()=>G.st.boom<.3},
  {k:'shot',fn:1,v:1,minT:2,fix:1,n:['多射1发','弾 +1'],d:['钉枪和电钻每次多射1发','くぎ打ち機とドリルの弾が1発増える'],f:()=>G.st.shot++,ok:()=>G.st.shot<2},
  {k:'slots',fn:1,v:1,minT:2,fix:1,n:['武器上限 +1','武器の上限 +1'],f:()=>G.st.slots++,ok:()=>!G.slotBuff,after:()=>G.slotBuff=1},
@@ -315,7 +315,7 @@ function bname(b,t,dn){const a=dn?b.d:b.n;if(!a)return'';const s=N2(a);return b.
 let G=null,state='title',lastT=0;
 function newGame(){G={mode:SAVE.mode,wave:0,nuts:0,xp:0,lvl:1,xpNeed:8,kills:0,nutsGot:0,lvThis:0,t:0,dur:0,emerg:false,emergUsed:false,
  p:{x:WW/2,y:WH/2,hp:30,maxhp:30,inv:0,face:1,revive:0,slow:0,walk:0},
- st:{vuln:0,vulC:0,dmg:0,as:0,spd:0,crit:.04,pick:1,armor:0,regen:0,steal:0,dodge:0,range:0,shot:0,critd:1.5,iframe:.6,slots:6,boom:0,shield:0,packHeal:0,thorn:0,pulse:0,packChance:0},packs:[],pulseT:3,
+ st:{vuln:0,vulC:0,dmg:0,as:0,spd:0,crit:.04,pick:1,armor:0,regen:0,steal:0,dodge:0,range:0,shot:0,critd:1.5,iframe:.35,slots:6,boom:0,shield:0,packHeal:0,thorn:0,pulse:0,packChance:0},packs:[],pulseT:3,
  weapons:[{t:'wrench',lvl:1,cd:.3,sw:0,n:0}],excl:{},perm:{},timedNext:{},timed:{},
  en:[],bu:[],eb:[],nutsA:[],fx:[],tx:[],zones:[],spawns:[],booms:[],rerollShop:0,shopItems:[],spawnT:1,hornT:0,leakT:0,dustT:0,dust:0,eliteN:0};
  SAVE.runs++;persist();if(bgTheme){bgTheme=0;makeBg()}startWave(1)}
@@ -323,7 +323,7 @@ const DUR=[0,50,60,70,80,90];
 // hp mult, contact dmg mult, speed mult, spawn interval, extra per group, elite chance, guaranteed elites
 const DIFF=[null,{hp:1,dm:.8,sp:1,iv:1.0,ex:0,ec:0,el:[]},{hp:1.2,dm:.95,sp:1.03,iv:.85,ex:0,ec:.004,el:[]},{hp:1.45,dm:1.1,sp:1.05,iv:.75,ex:1,ec:.008,el:[.5]},
  {hp:2.6,dm:1.5,sp:1.12,iv:.5,ex:2,ec:.025,el:[.5]},{hp:4.2,dm:1.9,sp:1.16,iv:.42,ex:2,ec:.045,el:[.25,.5,.75]}];
-function DFw(w){if(w<=5)return DIFF[w];const k=w-4;return{hp:2.6+1.6*k,dm:1.5+.28*k,sp:Math.min(1.5,1.12+.02*k),iv:Math.max(.22,.45-.025*k),ex:2+Math.floor(k/3),ec:Math.min(.12,.025+.006*k),el:k<5?[.25,.5,.75]:[.2,.4,.6,.8]}}
+function DFw(w){if(w<=5)return DIFF[w];const k=w-4,q=w-5;return{hp:4.2*Math.pow(1.25,q),dm:1.9*Math.pow(1.12,q),sp:Math.min(1.5,1.16+.02*q),iv:Math.max(.18,.4-.016*q),ex:2+Math.floor(k/2),ec:Math.min(.18,.03+.008*k),el:k<5?[.25,.5,.75]:[.2,.4,.6,.8]}}
 let XPK=.7,NUTK=.9;const DF=()=>G.df||DFw(1);const MAXW=20;
 function modeDF(n){const d=Object.assign({},DFw(n)),m=MD();d.hp*=m.hp*(n>=4?1.2:1);d.dm*=m.dm*(n>=4?1.15:1);d.iv*=m.iv*(n>=4?.92:1);d.ec*=m.ec;return d}
 function startWave(n){G.wave=n;G.timed=G.timedNext;G.timedNext={};G.t=0;G.df=modeDF(n);G.fallT=5;G.dur=(DUR[n]||90)+(G.timed.overtime?10:0);{const c=n<=3?1+n*.5:1+n*.8;const E=Math.min(G.dur/G.df.iv*(1+(c-1)/2+G.df.ex),2200)*(G.timed.swarm?1.3:1);G.xpNeed=Math.max(6,Math.round(E*XPK/4.2));G.xp=0;G.nutP=Math.min(1,(30+12*n)/(E*NUTK))}G.walls=[];G.drops=[];G.nutW=0;G.beams=[];G.stakes=[];G.traps=[];G.delay=[];G.arcs=[];G.bub=null;G.bubUsed=false;G.cdLast=99;makeObs(n);G.rainT=3;{const B=['exc','mix','crane'];G.bossQ=n>=16?[[3,'exc'],[6,'mix'],[9,'crane']]:n>=11?[[3,B[n%3]],[6,B[(n+1)%3]]]:n>=6?[[3,B[n%3]]]:[]}if(n>=4)G.bossQ.push([G.dur*.6,'golem']);if(G.timed.giant)G.bossQ.push([G.dur*.3,'golem']);G.emerg=false;G.emergUsed=false;G.lvThis=0;
@@ -348,12 +348,12 @@ function dmgOf(w,mult){let d=WD[w.t].dmg*lvM(w.lvl)*(1+G.st.dmg)*(mult||1);let c
 function cdOf(w){return WD[w.t].cd*lvC(w.lvl)/(1+Math.min(1.5,G.st.as))}
 function rangeOf(w){return(WD[w.t].range||0)*Math.max(.5,1+G.st.range-.08*(G.perm.shortrange||0))}
 function hitE(e,dm,src){if(e.dead)return;if(e.vul>0)dm={d:dm.d*(1.2+G.st.vuln),crit:dm.crit};if(e.crack>0)dm={d:dm.d*1.15,crit:dm.crit};if(G.st.vulC&&src!=='thorn'&&Math.random()<G.st.vulC)e.vul=3;e.hp-=dm.d;e.fl=.08;sfx.hit();G.tx.push({x:e.x+rnd(-3,3),y:e.y-6,t:.55,s:Math.max(1,Math.round(dm.d))+'',c:dm.crit?'#ffd84a':'#fff8e6'});
- if(G.st.steal&&Math.random()<Math.min(.12,G.st.steal)&&G.p.hp<G.p.maxhp){heal(1);if(G.p.noheal<=0)G.tx.push({x:G.p.x,y:G.p.y-20,t:.6,s:'+1',c:'#7cb944'})}
+ if(G.st.steal&&G.p.stealCd<=0&&Math.random()<Math.min(.12,G.st.steal)&&G.p.hp<G.p.maxhp){G.p.stealCd=.4;heal(1);if(G.p.noheal<=0&&!(G.p.wound>0))G.tx.push({x:G.p.x,y:G.p.y-20,t:.6,s:'+1',c:'#7cb944'})}
  if(e.hp<=0)kill(e,src)}
 function kill(e,src){e.dead=true;const n0=G.nutsA.length;G.kills++;sfx.kill();
- const bb=ENEMY[e.k];gainXP(bb.boss?30:bb.big?8:e.el?6:e.k==='mini'?.3:Math.min(2.5,1+(bb.hp-6)/20));
- const T=(30+12*G.wave)*(G.emerg?2:1),f=G.nutW<T?1:(T/G.nutW)**3;let n=(bb.boss?25:bb.big?8:e.el?5:(Math.random()<G.nutP*bb.nut*f?1:0))*(G.emerg?2:1);if(n>1)n=Math.max(1,Math.round(n*Math.max(.3,f)));G.nutW=(G.nutW||0)+n;if(e.el&&!ENEMY[e.k].heal&&Math.random()<.5)G.packs.push({x:e.x+6,y:e.y,t:0});if(ENEMY[e.k].boss){G.shake=.4;explode(e.x,e.y,40,0)}for(let i=0;i<n;i++)G.nutsA.push({x:e.x+rnd(-4,4),y:e.y+rnd(-4,4),v:1,vx:rnd(-30,30),vy:rnd(-30,30)});
- if(ENEMY[e.k].heal||(G.st.packChance&&Math.random()<G.st.packChance))G.packs.push({x:e.x,y:e.y,t:0});
+ const bb=ENEMY[e.k];gainXP((bb.boss?30:bb.big?8:e.el?6:e.k==='mini'?.3:Math.min(2.5,1+(bb.hp-6)/20))*(G.wave>=6&&!bb.boss?.6:1));
+ const T=(30+12*G.wave)*(G.emerg?2:1),f=G.nutW<T?1:(T/G.nutW)**3;let n=(bb.boss?25:bb.big?8:e.el?5:(Math.random()<G.nutP*bb.nut*f?1:0))*(G.emerg?2:1);if(n>1)n=Math.max(1,Math.round(n*Math.max(.3,f)));G.nutW=(G.nutW||0)+n;if(e.el&&!ENEMY[e.k].heal&&Math.random()<.35)G.packs.push({x:e.x+6,y:e.y,t:0});if(ENEMY[e.k].boss){G.shake=.4;explode(e.x,e.y,40,0)}for(let i=0;i<n;i++)G.nutsA.push({x:e.x+rnd(-4,4),y:e.y+rnd(-4,4),v:1,vx:rnd(-30,30),vy:rnd(-30,30)});
+ if((ENEMY[e.k].heal&&(bb.boss||bb.big||Math.random()<.5))||(G.st.packChance&&Math.random()<Math.min(.1,G.st.packChance)))G.packs.push({x:e.x,y:e.y,t:0});
  if(e.k==='mini'&&Math.random()<.4)G.nutsA.push({x:e.x,y:e.y,v:1,vx:0,vy:0});
  for(let i=0;i<6;i++)G.fx.push({x:e.x,y:e.y,vx:rnd(-50,50),vy:rnd(-50,50),t:.35,c:pick(['#14101a','#b5562a','#fff8e6'])});
  if(G.timed.deathshot&&!bb.boss&&Math.random()<.5){const a=Math.atan2(G.p.y-e.y,G.p.x-e.x);G.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*38,vy:Math.sin(a)*38,t:3,r:3,d:3})}
@@ -366,12 +366,12 @@ function kill(e,src){e.dead=true;const n0=G.nutsA.length;G.kills++;sfx.kill();
 function explode(x,y,r,d){sfx.boom();G.booms.push({x,y,r,t:.3});for(const o of G.en)if(!o.dead&&Math.hypot(o.x-x,o.y-y)<r+o.r)hitE(o,{d,crit:false},'boom')}
 function baseTypes(w){const a=['bolt','boar'];if(w>=2)a.push('spark','bear');if(w>=3)a.push('block','horn','rock');if(w>=4)a.push('pipe');return a}
 function refHit(){let best=1;for(const w of G.weapons)best=Math.max(best,w.lvl);return 3.2*lvM(best)*(1+G.st.dmg)*(1+G.st.crit*(G.st.critd-1))}
-function spawnE(k,x,y,el){const b=ENEMY[k];if(k==='mini'||b.big||b.boss)el=false;const floor=b.boss?1:Math.max(1,1.7*refHit()/6/DF().hp);const hm=DF().hp*Math.max(1,floor)*(1+.1*(G.perm.hpup||0))*(G.emerg?1.15:1)*(el?7:1)*(b.boss&&G.timed.bossrage?1.4:1);let af=[];const w=G.wave;if(w>=4&&k!=='mini'){const pool=AFK.filter(a=>!(b.boss&&(a==='tough'||a==='tele'||a==='fast')));let na=0;if(el)na=w>=10?2:1;else if(b.boss)na=w>=11?1:0;else if(Math.random()<Math.min(.24,.03+.012*(w-4))*MD().aff)na=1;if(G.mode==='hard'&&na&&w>=8&&Math.random()<.4)na++;while(af.length<na){const a=pick(pool);if(!af.includes(a))af.push(a)}}
+function spawnE(k,x,y,el){const b=ENEMY[k];if(k==='mini'||b.big||b.boss)el=false;const floor=b.boss?1:Math.max(1,(1.7+.25*Math.max(0,G.wave-5))*refHit()/6/DF().hp);const hm=DF().hp*Math.max(1,floor)*(1+.1*(G.perm.hpup||0))*(G.emerg?1.15:1)*(el?7:1)*(b.boss&&G.timed.bossrage?1.4:1);let af=[];const w=G.wave;if(w>=4&&k!=='mini'){const pool=AFK.filter(a=>!(b.boss&&(a==='tough'||a==='tele'||a==='fast')));let na=0;if(el)na=w>=10?2:1;else if(b.boss)na=w>=11?1:0;else if(Math.random()<(w>=15?.5:Math.min(.35,.03+.018*(w-4)))*MD().aff)na=1;if(G.mode==='hard'&&na&&w>=8&&Math.random()<.4)na++;while(af.length<na){const a=pick(pool);if(!af.includes(a))af.push(a)}}
  const hm2=af.includes('tough')?1.8:1;G.en.push({af,vul:0,tp:rnd(3,6),k,x,y,el:!!el,hp:b.hp*hm*hm2,max:b.hp*hm*hm2,r:b.r*(el?1.8:1),fl:0,t:Math.random()*3,vx:0,vy:0,dash:0,cd:rnd(1.5,3)})}
-function heal(n){const p=G.p;if(p.noheal>0)n*=.2;p.hp=Math.min(p.maxhp,p.hp+n);return n}
-function hurt(d,src){const p=G.p;if(p.inv>0)return;if(Math.random()<G.st.dodge){G.tx.push({x:p.x,y:p.y-22,t:.6,s:L().dodge,c:'#9fd3ff'});p.inv=.3;return}
+function heal(n){const p=G.p;if(p.noheal>0)n=0;else if(p.wound>0)n*=.5;p.hp=Math.min(p.maxhp,p.hp+n);return n}
+function hurt(d,src,ct){const p=G.p;if(ct){if(p.cInv>0||p.inv>0&&p.inv>G.st.iframe-.3)return}else if(p.inv>0)return;if(Math.random()<G.st.dodge){G.tx.push({x:p.x,y:p.y-22,t:.6,s:L().dodge,c:'#9fd3ff'});p.inv=.3;return}
  if(p.shieldNow>0){p.shieldNow--;p.inv=.6;G.tx.push({x:p.x,y:p.y-22,t:.6,s:N2(['护盾','シールド']),c:'#9fd3ff'});beep(900,.1,'triangle',.05);return}
- d=Math.max(1,Math.round(d*(1+.1*(G.perm.fragile||0))*(p.vul>0?1.5:1)*(1-Math.min(.6,G.st.armor*.025))));p.hp-=d;p.lastHurt=G.t;if(src&&src.af){for(const a of src.af){if(a==='nohl')p.noheal=3;else if(a==='vuln')p.vul=3;else if(a==='frost')p.frz=2;else if(a==='vamp')src.hp=Math.min(src.max,src.hp+src.max*.15)}}p.inv=G.st.iframe;sfx.hurt();G.shake=.2;G.tx.push({x:p.x,y:p.y-22,t:.7,s:'-'+d,c:'#ff6a4a'});
+ d=Math.max(1,Math.round(d*(1+.1*(G.perm.fragile||0))*(p.vul>0?1.5:1)*(1-Math.min(.6,G.st.armor*.025))));p.hp-=d;p.lastHurt=G.t;if(G.wave>=6)p.wound=2;if(src&&src.af){for(const a of src.af){if(a==='nohl')p.noheal=4;else if(a==='vuln')p.vul=3;else if(a==='frost')p.frz=2;else if(a==='vamp')src.hp=Math.min(src.max,src.hp+src.max*.15)}}if(ct)p.cInv=.3;else p.inv=G.st.iframe;sfx.hurt();G.shake=.2;G.tx.push({x:p.x,y:p.y-22,t:.7,s:'-'+d,c:'#ff6a4a'});
  if(p.hp<=0){if(p.revive>0){p.revive--;p.hp=Math.ceil(p.maxhp*(p.revHP||.5));p.inv=2;banner(L().revive,'',false);for(const e of G.en)if(Math.hypot(e.x-p.x,e.y-p.y)<60)hitE(e,{d:999,crit:false})}else gameOver(false)}}
 function gainXP(v){G.xp+=v*MD().xp;while(G.xp>=G.xpNeed){G.xp-=G.xpNeed;G.lvl++;G.lvThis++;G.p.maxhp+=1;heal(1);sfx.lvl();G.tx.push({x:G.p.x,y:G.p.y-28,t:1,s:L().lvup,c:'#7cb944'})}}
 
@@ -381,13 +381,13 @@ function update(dt){const p=G.p,st=G.st;G.t+=dt;p.inv-=dt;G.shake=Math.max(0,(G.
  let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(joy){mx=joy.dx;my=joy.dy}const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
  let inWater=false;for(const z of G.zones)if(z.kind==='water'&&Math.hypot(z.x-p.x,z.y-p.y)<z.r)inWater=true;
- const sp=62*Math.max(.5,1+Math.min(.5,st.spd)-.05*(G.perm.slowfoot||0))*(inWater?.55:1)*(p.frz>0?.6:1);p.noheal-=dt;p.vul-=dt;p.frz-=dt;p.x=Math.max(10,Math.min(WW-10,p.x+mx*sp*dt));p.y=Math.max(14,Math.min(WH-14,p.y+my*sp*dt));if(Math.abs(mx)>.1)p.face=mx>0?1:-1;p.walk+=m>.1?dt:0;
+ const sp=62*Math.max(.5,1+Math.min(.5,st.spd)-.05*(G.perm.slowfoot||0))*(inWater?.55:1)*(p.frz>0?.6:1);p.noheal-=dt;p.wound=(p.wound||0)-dt;p.vul-=dt;p.cInv=(p.cInv||0)-dt;p.stealCd=(p.stealCd||0)-dt;p.frz-=dt;p.x=Math.max(10,Math.min(WW-10,p.x+mx*sp*dt));p.y=Math.max(14,Math.min(WH-14,p.y+my*sp*dt));if(Math.abs(mx)>.1)p.face=mx>0?1:-1;p.walk+=m>.1?dt:0;
  for(const wl of G.walls){wl.t+=dt;if(wl.t<0)continue;const hx=wl.w/2+6,hy=wl.h/2+8,ox=p.x-wl.x,oy=p.y-wl.y;if(Math.abs(ox)<hx&&Math.abs(oy)<hy){const px=hx-Math.abs(ox),py=hy-Math.abs(oy);if(px<py)p.x=wl.x+Math.sign(ox||1)*hx;else p.y=wl.y+Math.sign(oy||1)*hy}}
  G.walls=G.walls.filter(wl=>wl.t<wl.life);for(const o of G.obs)pushOut(o,p,6,8);
  // spawning
  const w=G.wave;G.spawnT-=dt;
- if(G.spawnT<=0&&G.t<G.dur-1.5&&G.en.length+G.spawns.length<230){G.spawnT=DF().iv/(G.timed.swarm?1.3:1)*(G.emerg?.8:1)*(G.t<8?1.4:1);
-  let n=1+(Math.random()*(w<=3?1+w*.5:1+w*.8)|0)+DF().ex;for(let i=0;i<n;i++){let k='bolt';const r=Math.random();
+ if(G.spawnT<=0&&G.t<G.dur-1.5&&G.en.length+G.spawns.length<350){G.spawnT=DF().iv/(G.timed.swarm?1.3:1)*(G.emerg?.8:1)*(G.t<8?1.4:1);
+  let n=(1+(Math.random()*(w<=3?1+w*.5:1+w*.8)|0)+DF().ex)*(w>=10?2:w>=6?1.5:1);for(let i=0;i<n;i++){let k='bolt';const r=Math.random();
    if(w>=2&&r<.3)k='spark';if((w>=3&&r>.8)||(w===2&&r>.93))k='block';if(w>=3&&r>.68&&r<.76)k='horn';if(w>=4&&r>.6&&r<.68)k='pipe';
    const r2=Math.random();if(r2<.06)k='boar';else if(w>=2&&r2<.1)k='bear';
    if(G.timed.noise&&w>=2&&Math.random()<.08)k='horn';
@@ -418,7 +418,7 @@ function update(dt){const p=G.p,st=G.st;G.t+=dt;p.inv-=dt;G.shake=Math.max(0,(G.
   if(e.k==='crane'){if(d<100)v=-b.spd*.6;else if(d<135)v=0;e.cd-=dt;if(e.cd<=0){e.cd=4.6;G.drops.push({x:p.x,y:p.y,t:1.4,T:1.4,big:1,o:0});for(let i=0;i<5;i++){const a=Math.random()*7,r=rnd(25,75);G.drops.push({x:Math.max(12,Math.min(WW-12,p.x+Math.cos(a)*r)),y:Math.max(12,Math.min(WH-12,p.y+Math.sin(a)*r)),t:1.3+i*.15,T:1.3+i*.15,o:Math.random()*3|0})}beep(500,.15,'triangle',.04,300)}}
   if(e.k==='mix'){e.cd-=dt;if(e.tel>0){e.tel-=dt;v=0;if(e.tel<=0){e.dash=1.1;e.dropT=0}}else if(e.dash>0){e.dash-=dt;v=175;dx=e.ddx;dy=e.ddy;e.dropT-=dt;if(e.dropT<=0){e.dropT=.12;G.zones.push({x:e.x,y:e.y+8,r:10,t:6,kind:'water',cem:1})}}else if(e.cd<=0){e.cd=4.2;e.tel=.9;e.ddx=dx;e.ddy=dy}}
   e.vx=dx*v;e.vy=dy*v;e.x+=e.vx*dt;e.y+=e.vy*dt;
-  if(d<e.r+7&&!(e.noAtk>0)&&!(e.stun>0)){if(G.st.thorn&&p.inv<=0)hitE(e,{d:G.st.thorn*(1+G.st.dmg),crit:false},'thorn');hurt(b.dmg*DF().dm*(e.el?1.6:1),e)}}
+  e.cHit=(e.cHit||0)-dt;if(d<e.r+7&&!(e.noAtk>0)&&!(e.stun>0)&&e.cHit<=0&&p.cInv<=0){e.cHit=.8;if(G.st.thorn)hitE(e,{d:G.st.thorn*(1+G.st.dmg),crit:false},'thorn');hurt(b.dmg*DF().dm*(e.el?1.6:1),e,1)}}
  // separation
  const E=G.en;for(let i=0;i<E.length;i++){const a=E[i];if(a.dead)continue;for(let j=i+1;j<E.length;j++){const c=E[j];if(c.dead)continue;const dx=c.x-a.x,dy=c.y-a.y,rr=a.r+c.r;if(Math.abs(dx)>rr||Math.abs(dy)>rr)continue;const d=Math.hypot(dx,dy)||.01;if(d<rr){const push=(rr-d)/2/d,ba=ENEMY[a.k].boss||ENEMY[a.k].big?0:1,bc=ENEMY[c.k].boss||ENEMY[c.k].big?0:1,fa=ba&&bc?1:ba?2:0,fc=ba&&bc?1:bc?2:0;a.x-=dx*push*fa;a.y-=dy*push*fa;c.x+=dx*push*fc;c.y+=dy*push*fc}}for(const o of G.obs){const hit=pushOut(o,a,a.r*.8,a.r*.8);if(hit){const sg=(hit===1?(p.y>a.y?1:-1):(p.x>a.x?1:-1))*ENEMY[a.k].spd*dt*.9;if(hit===1)a.y+=sg;else a.x+=sg}}a.x=Math.max(6,Math.min(WW-6,a.x));a.y=Math.max(8,Math.min(WH-6,a.y))}
  // weapons
@@ -430,7 +430,7 @@ function update(dt){const p=G.p,st=G.st;G.t+=dt;p.inv-=dt;G.shake=Math.max(0,(G.
   if(z.kind==='ffire'||z.kind==='lline'){z.tick-=dt;if(z.tick<=0){z.tick=z.kind==='lline'?.3:.25;const wt=z.w||G.weapons.find(w=>w.t==='torch')||{t:'torch',lvl:1};for(const e of G.en)if(!e.dead&&Math.hypot(e.x-z.x,e.y-z.y)<z.r+e.r)hitE(e,dmgOf(wt,z.m||1.6),'fire')}}}
  G.zones=G.zones.filter(z=>z.t>0);
  G.en=G.en.filter(e=>!e.dead);
- for(const k of G.packs){k.t+=dt;if(Math.hypot(p.x-k.x,p.y-k.y)<12+6*st.pick){k.got=1;const h=Math.round(heal(10+st.packHeal));G.tx.push({x:p.x,y:p.y-24,t:.8,s:'+'+h,c:p.noheal>0?'#3fd65a':'#7cb944'});beep(660,.1,'triangle',.05)}}G.packs=G.packs.filter(k=>!k.got);
+ for(const k of G.packs){k.t+=dt;if(Math.hypot(p.x-k.x,p.y-k.y)<12+6*st.pick){k.got=1;const h=Math.round(heal(10+st.packHeal));G.tx.push({x:p.x,y:p.y-24,t:.8,s:'+'+h,c:p.noheal>0?'#3fd65a':'#7cb944'});beep(660,.1,'triangle',.05)}}G.packs=G.packs.filter(k=>!k.got&&k.t<8);
  if(st.pulse){G.pulseT-=dt;if(G.pulseT<=0){G.pulseT=Math.max(2.5,7-st.pulse);G.booms.push({x:p.x,y:p.y,r:44,t:.3});for(const o of G.en)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<44+o.r)hitE(o,{d:6*st.pulse*(1+st.dmg)*(1+.3*(G.wave-1)),crit:false},'pulse');beep(120,.15,'square',.04,60)}}
  // nuts
  const PR=24*st.pick;for(const n of G.nutsA){n.vx*=.9;n.vy*=.9;const d=Math.hypot(p.x-n.x,p.y-n.y);if(d<PR||n.mag){n.vx+=(p.x-n.x)/d*500*dt;n.vy+=(p.y-n.y)/d*500*dt}n.x+=n.vx*dt;n.y+=n.vy*dt;if(d<7){n.got=1;G.nuts+=n.v;G.nutsGot+=n.v;sfx.nut()}}G.nutsA=G.nutsA.filter(n=>!n.got);
@@ -474,7 +474,7 @@ function draw(){ctx.setTransform(K,0,0,K,0,0);ctx.imageSmoothingEnabled=false;
  for(const s of G.spawns){ctx.strokeStyle=s.el||ENEMY[s.k].boss?'#ffd84a':'#e8402c';ctx.lineWidth=1.5;const r=4+(1-s.t)*2;ctx.beginPath();ctx.moveTo(s.x-r,s.y-r);ctx.lineTo(s.x+r,s.y+r);ctx.moveTo(s.x+r,s.y-r);ctx.lineTo(s.x-r,s.y+r);ctx.stroke()}
  // nuts
  for(const n of G.nutsA){spr('NUT',n.x,n.y)}
- for(const k of G.packs)spr('HEART',k.x,k.y+Math.sin(k.t*5)*1.5);
+ for(const k of G.packs)if(k.t<6||((k.t*8|0)%2))spr('HEART',k.x,k.y+Math.sin(k.t*5)*1.5);
  for(const wl of G.walls){if(wl.t<0){if((wl.t*8|0)%2){ctx.strokeStyle='#e8402c';ctx.lineWidth=1;ctx.setLineDash([2,2]);ctx.strokeRect(wl.x-wl.w/2,wl.y-wl.h/2,wl.w,wl.h);ctx.setLineDash([])}continue}const a=Math.min(1,(wl.life-wl.t)*2);ctx.globalAlpha=a;const x0=wl.x-wl.w/2|0,y0=wl.y-wl.h/2-3|0,W=wl.w,H=wl.h+3,hz=W>H;
   ctx.fillStyle='#14101a';ctx.fillRect(x0-1,y0-1,W+2,H+2);ctx.fillStyle='#5e6670';ctx.fillRect(x0,y0,W,H);
   ctx.fillStyle='#d08a2c';if(hz){ctx.fillRect(x0,y0+1,W,3);ctx.fillStyle='#f0b050';ctx.fillRect(x0,y0+1,W,1)}else{ctx.fillRect(x0+2,y0,4,H);ctx.fillStyle='#f0b050';ctx.fillRect(x0+2,y0,1,H)}
@@ -493,7 +493,7 @@ function draw(){ctx.setTransform(K,0,0,K,0,0);ctx.imageSmoothingEnabled=false;
   else spr(ENEMY[e.k].spr,e.x+ox,e.y+bob,false,e.fl>0);
   if(!ENEMY[e.k].boss&&(e.el||e.max>20)){const hy=e.y-s.height*sc/2-4|0;if(e.hp<e.max){ctx.fillStyle='#14101a';ctx.fillRect(e.x-8|0,hy,16,3);ctx.fillStyle='#e8402c';ctx.fillRect(e.x-7|0,hy+1,14*Math.max(0,e.hp/e.max),1)}}}
  for(const e of G.en)if(e.vul>0&&!e.dead){ctx.fillStyle='#b54bff';ctx.fillRect(e.x-1|0,e.y-2|0,3,3)}
- {const st=[];if(p.noheal>0)st.push(['#3fd65a',N2(['禁疗','回復阻害'])]);if(p.vul>0)st.push(['#b54bff',N2(['易伤','脆弱'])]);if(p.frz>0)st.push(['#7fd4ff',N2(['冰冻','凍結'])]);st.forEach((q,i)=>text(q[1],p.x,p.y-24-i*8,7,q[0],'center'))}
+ {const st=[];if(p.noheal>0)st.push(['#3fd65a',N2(['禁疗','回復阻害'])]);else if(p.wound>0)st.push(['#c8e66a',N2(['重伤 回血-50%','重傷 回復-50%'])]);if(p.vul>0)st.push(['#b54bff',N2(['易伤','脆弱'])]);if(p.frz>0)st.push(['#7fd4ff',N2(['冰冻','凍結'])]);st.forEach((q,i)=>text(q[1],p.x,p.y-24-i*8,7,q[0],'center'))}
  // enemy bullets (sound waves)
  for(const b of G.eb){ctx.strokeStyle=b.el?'#40e0ff':'#ffd84a';ctx.lineWidth=1.5;ctx.beginPath();const a=Math.atan2(b.vy,b.vx);ctx.arc(b.x,b.y,b.r,a-1,a+1);ctx.stroke();ctx.strokeStyle='#14101a';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(b.x,b.y,b.r+1.5,a-1,a+1);ctx.stroke()}
  drawWeaponFx();
